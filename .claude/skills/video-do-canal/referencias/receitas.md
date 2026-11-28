@@ -97,3 +97,12 @@ Ver `S40` (Cacadores/Cenas2): 3 = olho do Lucas, 2 = olho do Diego, 1 = punho br
 ## Sons numa cena
 `<Som src="whoosh" de={0} volume={0.4} />` (de = frame local). Batidas de coração aceleradas: vários `coracao`
 com intervalos diminuindo (0, 14, 24, 32, 39).
+
+## Câmera girando em volta de um personagem → use 3D (nunca o 2D achatado)
+O Boneco2D vira "papel" quando a câmera orbita. Nessas cenas use `src/estilo3d/Lucas3D.tsx`:
+`<Personagem3D d={LUCAS} pose={...} rosto={...} />` dentro de `<ThreeCanvas>` (@remotion/three).
+Mesmo visual do canal (toon de 3 tons + contorno por casca invertida, olhos grandes, cabelo afro/topete, "3" na camiseta).
+Pose por ALVOS: `maoE/maoD/peE/peD` (+ polos de cotovelo/joelho) com IK de 2 ossos; `musculo` 0..1; `peFrente` = direção do tênis.
+Câmera com `CameraRig` (useThree + useLayoutEffect, posição/alvo calculados do frame; nunca useFrame).
+Render 3D: adicionar `--gl=swangle`. Exemplo completo: `src/videos/Teste3D/Supino3DReal.tsx` (deitado no supino, órbita).
+Dica: deixe colunas/objetos altos fora da linha câmera→rosto e termine órbitas em 3/4 alto mostrando o rosto.

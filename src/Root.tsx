@@ -3,6 +3,7 @@ import "./estilo/fontes";
 import { LucasSaiyajin } from "./videos/LucasSaiyajin";
 import { Folha } from "./videos/Folha/Folha";
 import { FolhaTreino } from "./videos/Treino/FolhaTreino";
+import { Supino3DReal, DURACAO as DUR_S3D } from "./videos/Teste3D/Supino3DReal";
 import { Treino, DURACAO as DUR_TREINO } from "./videos/Treino/Treino";
 import { TesteSupino } from "./videos/Treino/TesteSupino";
 import { TesteCorrida2, DURACAO as DUR_CORR2 } from "./videos/Corrida/TesteCorrida2";
@@ -22,6 +23,7 @@ import { TesteEstilo, FIM } from "./videos/TesteEstilo/TesteEstilo";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="Supino3DReal" component={Supino3DReal} durationInFrames={DUR_S3D} fps={60} width={1080} height={1920} />
       <Composition id="Treino" component={Treino} durationInFrames={DUR_TREINO} fps={60} width={1080} height={1920} />
       <Composition id="TesteSupino" component={TesteSupino} durationInFrames={1} fps={30} width={3240} height={1920} />
       <Composition id="FolhaTreino" component={FolhaTreino} durationInFrames={1} fps={30} width={3000} height={1300} />
