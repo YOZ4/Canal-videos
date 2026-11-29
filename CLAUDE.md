@@ -2,6 +2,7 @@
 
 Projeto Remotion de vídeos verticais (1080x1920, 30 fps) para o canal.
 
+**Para analisar um vídeo (referência ou nosso), use a skill `analisar-video`.**
 **Para fazer um vídeo novo (narração + roteiro → MP4), use a skill `video-do-canal`**
 (`.claude/skills/video-do-canal/`). Esqueleto automático: `python3 scripts/novo_video.py <Nome> <audio> <roteiro>`.
 
