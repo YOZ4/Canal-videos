@@ -65,6 +65,9 @@ de algo importante, expressões erradas (medo que parece sorriso), textos/emoji 
 - Revisão 1: `ffmpeg -i out/x.mp4 -vf "fps=1,scale=200:-1,drawtext=...,tile=11x3" folha_%02d.png` e olhe TODAS as folhas.
 - Revisão 2: mesma coisa deslocada 0,5 s (`-ss 0.5`) + tiras densas (3–4 fps) nas cenas de ação.
 - Corrija tudo que achar (sobreposição de corpos/braços, rótulo em cima da legenda, objeto cobrindo rosto) e re-renderize.
+- **Use o agente `revisor`** (`.claude/agents/revisor.md`) em cada revisão: `Agent(subagent_type: "revisor")` com o
+  caminho do MP4, a pasta temporária, o roteiro/`.tsx` se houver e, na revisão 2, a lista da revisão 1. Ele não edita
+  nada; eu corrijo o que ele apontar (GRAVE e MÉDIO sempre) e cito no relatório o que ficou pendente.
 
 ### 6. Render final (em background, ~4 min para 2 min de vídeo)
 ```bash
