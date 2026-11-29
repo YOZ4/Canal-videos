@@ -106,3 +106,11 @@ Pose por ALVOS: `maoE/maoD/peE/peD` (+ polos de cotovelo/joelho) com IK de 2 oss
 Câmera com `CameraRig` (useThree + useLayoutEffect, posição/alvo calculados do frame; nunca useFrame).
 Render 3D: adicionar `--gl=swangle`. Exemplo completo: `src/videos/Teste3D/Supino3DReal.tsx` (deitado no supino, órbita).
 Dica: deixe colunas/objetos altos fora da linha câmera→rosto e termine órbitas em 3/4 alto mostrando o rosto.
+
+## Luta (aprendido na reanálise das referências — exemplo: `src/videos/Luta/LutaV2.tsx`)
+- Cadência por trecho: `HOLDS` (pose congelada no impacto/aterrissagem), `EXPLOSOES` (ones), resto em twos → `tAnim(f)`.
+- Follow-through: `animado()` — quadril lidera, cabeça f-2, braço livre f-3, cabelo `balancoCabelo(f-5)`.
+- Combo: 1 golpe a cada 6–8 q, cada um com flash branco curto (opacidade ≤ 0.4, senão lava a tela), anel e faíscas, contador xN.
+- Smear: 2 cópias fantasma (f-3, f-2, opacidade 0.22) + `CorteArco` branco de 2 q.
+- Golpe final: tela preta 6 q (silêncio) → `ImpactFrames` ~18 q alternando preto/branco/vermelho com silhuetas → fumaça + hold "samurai".
+- Onomatopeia curta (≤ 14 q) para não cobrir o golpe seguinte; no final, câmera fechada o bastante para os dois ficarem grandes e longe da borda.
