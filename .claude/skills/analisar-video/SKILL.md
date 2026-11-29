@@ -58,6 +58,20 @@ Leia `info.txt`, `cadencia.txt` e **todas** as folhas.
    - **Como casar 3D com 2D**: toon de 3 tons (cel-shading) + contorno pela casca invertida, mesmas cores/proporções
      do `personagens.ts`, mesma luz principal e cor de sombra; se o 2D da cena está em twos, **anime o 3D em twos
      também** (`Math.floor(frame / 2) * 2` nas poses; câmera pode ficar em ones); mesmo acabamento (grão, névoa).
+
+   **3.4 Checklist 3D — só se houver elementos 3D ou indicação de que a cena pede 3D (3.3)**:
+   - **Formatos e geometria**: o que está em 3D (personagens, cenário, objetos, pedras/destroços, auras, energia) e
+     como as formas são construídas (malhas/primitivas simples, blocos, superfícies curvas, contorno/outline).
+   - **Comportamento e física**: rotação, translação, escala; gravidade/peso, inércia, amortecimento (quica? assenta?);
+     o ritmo acompanha a cena? (twos quando o 2D está em twos, ou fluido em 24/30 fps — confira com `cadencia.py`
+     recortado no objeto 3D).
+   - **Câmera e espaço**: posição e trajetória (órbita em volta do alvo, avanço/recuo, plongée/contra-plongée),
+     profundidade e escala, distorção de lente (FOV alto = grande-angular), câmera atravessando objetos/chão.
+   - **Integração com o 2D e luz**: sombreamento toon/cel-shaded × liso/"plástico"; direção da luz e rim light;
+     cores e traço iguais ao 2D; qualidade das transições 2D ↔ 3D (pulo de estilo, troca de escala, corte visível).
+   - **Falhas / "cara de 3D cru"**: clipping (partes atravessando outras), poses rígidas ("boneco duro"), paradas
+     secas sem overshoot, bordas serrilhadas/estouradas, brilho especular artificial que destoa da cena.
+   Use casca de cebola e tira recortada no trecho 3D para ver arcos, pivôs errados e clipping.
 5. **Cenário e acabamento**: paleta, textura/grão, névoa, sombras, quantidade de detalhes e piadas visuais.
 6. **Texto na tela**: legenda (tamanho, posição, destaque), selos, placares, onomatopeias.
 7. **Som**: trilha, efeitos, silêncios, volume.
@@ -81,6 +95,14 @@ Rode `cadencia.py` nos dois e compare desenhos/s, holds e explosões.
     no cabelo); overshoot com `CURVA.exagera` ou spring com damping baixo.
   - variação orgânica → `random('seed')` / `noise2D` na amplitude e duração de cada ciclo (nunca loop idêntico).
   - 3D → quais cenas, câmera (órbita/posição+alvo), e o casamento visual do item 3.3.
+- **Mini-bloco 3D** — inclua **só se houver elementos 3D ou indicação de uso de 3D** (checklist 3.4):
+  - *O que é 3D e como se comporta*: elementos 3D, movimento/física, câmera e integração com o 2D (2–4 linhas).
+  - *Funciona × corrigir*: o que já ajuda a cena e quais defeitos ajustar (rigidez, clipping, câmera, luz, transição).
+  - *Tradução para Remotion/3D* (`src/estilo3d/`, `--gl=swangle`): ex.: toon de 3 tons + contorno por casca
+    invertida (`Personagem3D`); câmera suave com `interpolate` + `Easing.inOut(cubic)` ou `orbita()/orbitaEntre()`;
+    cadência sincronizada (`Math.floor(frame/2)*2` nas poses se o 2D estiver em twos); pivôs/escala corrigidos no
+    esqueleto (`ik2`); peso/quique com `spring` (mass/damping); FOV menor (~30–40) para evitar distorção; afastar
+    ou reordenar partes para eliminar clipping.
 - **Quem age em cada ponto** (indique ao lado de cada item):
   - **roteiro** (mudar fala/estrutura/ritmo de narração) → skill `roteiro-de-deus`;
   - **animação/cena/câmera/3D** → skill `video-do-canal` (ou `roteiro-imagens-remotion` quando vier Roteiro 1 + imagens);
