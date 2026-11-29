@@ -125,8 +125,8 @@ const lucasBase = (t: number): Pose => {
     }
     return { ...L_GUARDA, x: XC - 40 };
   }
-  const XM = XC - 20;
-  if (t < MORTAL) return kPose(t, [[ERGUE, { ...L_GUARDA, x: XM }], [MORTAL, { ...L_GUARDA, x: XM, agacha: 130, inclina: 12, estica: 0.88 }, CURVA.entra]]);
+  const XM = XC - 210; // recua depois do combo: espaço para o corte e o mortal
+  if (t < MORTAL) return kPose(t, [[ERGUE, { ...L_GUARDA, x: XC - 40 }], [ERGUE + 6, { ...L_GUARDA, x: XM }, CURVA.exagera], [MORTAL, { ...L_GUARDA, x: XM, agacha: 130, inclina: 12, estica: 0.88 }, CURVA.entra]]);
   if (t < POUSO) {
     const p = (t - MORTAL) / (POUSO - MORTAL);
     return { ...LB, x: XM - 260 * p, y: CHAO_Y - 4 * 470 * p * (1 - p), gira: -360 * CURVA.suave(p), agacha: 50, estica: 1.05, peE: { dx: 60, dy: -170 }, peD: { dx: 90, dy: -190 }, bracoE: { ombro: 60, cotovelo: 60 }, bracoD: { ombro: 70, cotovelo: 60 } };
@@ -139,12 +139,12 @@ const lucasBase = (t: number): Pose => {
   const fogo: Pose = { ...L_GUARDA, x: XP, agacha: 46, inclina: -4, peD: { dx: 150, dy: -96, rot: -20 } };
   if (t < ANT2) return kPose(t, [[CARGA, { ...L_GUARDA, x: XP }], [CARGA + 12, fogo, CURVA.exagera]]);
   if (t < DASH2) return kPose(t, [[ANT2, fogo], [DASH2, { ...fogo, agacha: 120, inclina: 26, estica: 0.88 }, CURVA.entra]]);
-  const voadora: Pose = { ...LB, x: 1060, y: CHAO_Y - 340, gira: -14, inclina: -16, agacha: 30, peE: { dx: -60, dy: -100 }, peD: { dx: 340, dy: -260, rot: -30 }, bracoE: { ombro: -80, cotovelo: 20 }, bracoD: { ombro: 40, cotovelo: 30 } };
-  if (t < CHOQUE2) return kPose(t, [[DASH2, { ...fogo, x: XP + 40, agacha: 80, inclina: 30 }], [CHOQUE2, voadora, CURVA.entra]]);
+  const voadora: Pose = { ...LB, x: 800, y: CHAO_Y - 300, gira: -14, inclina: -16, agacha: 30, peE: { dx: -60, dy: -100 }, peD: { dx: 340, dy: -260, rot: -30 }, bracoE: { ombro: -80, cotovelo: 20 }, bracoD: { ombro: 40, cotovelo: 30 } };
+  if (t < CHOQUE2) return kPose(t, [[DASH2, { ...fogo, x: XP + 20, agacha: 80, inclina: 10 }], [CHOQUE2, voadora, CURVA.entra]]);
   // depois do choque: passou do outro lado, ajoelhado de costas
-  const ajoelhado: Pose = { ...LB, x: 1340, agacha: 160, inclina: 14, peE: { dx: -180, dy: 0 }, peD: { dx: 150, dy: 0 }, bracoE: { ombro: -60, cotovelo: 10 }, bracoD: { ombro: 30, cotovelo: 20 }, cabeca: 12 };
-  const dePe: Pose = { ...L_GUARDA, x: 1340, agacha: 0, inclina: -3, cabeca: -6 };
-  const sentado: Pose = { ...LB, x: 1340, agacha: 340, inclina: 14, cabeca: 16, peE: { dx: 240, dy: 0 }, peD: { dx: 290, dy: 0 }, bracoE: { ombro: 26, cotovelo: 26 }, bracoD: { ombro: 34, cotovelo: 30 } };
+  const ajoelhado: Pose = { ...LB, x: 1260, agacha: 160, inclina: 14, peE: { dx: -180, dy: 0 }, peD: { dx: 150, dy: 0 }, bracoE: { ombro: -60, cotovelo: 10 }, bracoD: { ombro: 30, cotovelo: 20 }, cabeca: 12 };
+  const dePe: Pose = { ...L_GUARDA, x: 1260, agacha: 0, inclina: -3, cabeca: -6 };
+  const sentado: Pose = { ...LB, x: 1260, agacha: 340, inclina: 14, cabeca: 16, peE: { dx: 240, dy: 0 }, peD: { dx: 290, dy: 0 }, bracoE: { ombro: 26, cotovelo: 26 }, bracoD: { ombro: 34, cotovelo: 30 } };
   return kPose(t, [
     [DEPOIS, ajoelhado],
     [DEPOIS + 30, ajoelhado],
@@ -171,17 +171,17 @@ const diegoBase = (t: number): Pose => {
     return { ...defesa(XB), x: XB + 10 + emp, inclina: -6 - (HITS.some((h) => t >= h && t < h + 3) ? 8 : 0) };
   }
   const XE = XB + 110;
-  const ergue: Pose = { ...D_GUARDA, x: XE, agacha: 40, inclina: -12, bracoD: { ombro: 170, cotovelo: 6 }, bracoE: { ombro: 156, cotovelo: 16 } };
-  const desce: Pose = { ...D_GUARDA, x: XE - 220, agacha: 90, inclina: 24, peD: { dx: 160, dy: 0 }, peE: { dx: -130, dy: 0 }, bracoD: { ombro: 36, cotovelo: -10 }, bracoE: { ombro: 28, cotovelo: 8 } };
-  if (t < CARGA) return kPose(t, [[ERGUE, defesa(XE)], [CORTE - 2, ergue, CURVA.antecipa], [CORTE + 2, desce, CURVA.sai], [CORTE + 22, { ...D_GUARDA, x: XE - 200 }, CURVA.exagera]]);
-  const XD = XE - 200;
-  const postura: Pose = { ...D_GUARDA, x: XD, agacha: 64, inclina: 6, bracoD: { ombro: 64, cotovelo: 64 }, bracoE: { ombro: 58, cotovelo: 70 } };
-  if (t < DASH2) return kPose(t, [[CARGA, { ...D_GUARDA, x: XD }], [CARGA + 14, postura, CURVA.exagera], [ANT2, postura], [DASH2, { ...postura, agacha: 110, inclina: 20, estica: 0.9 }, CURVA.entra]]);
-  const golpe: Pose = { ...D_GUARDA, x: 1200, agacha: 150, inclina: 32, peD: { dx: 170, dy: 0 }, peE: { dx: -150, dy: 0 }, bracoD: { ombro: 98, cotovelo: 0 }, bracoE: { ombro: 90, cotovelo: 6 } };
-  if (t < CHOQUE2) return kPose(t, [[DASH2, { ...postura, x: XD - 40, agacha: 90, inclina: 26 }], [CHOQUE2, golpe, CURVA.entra]]);
-  const final: Pose = { ...D_GUARDA, x: 860, agacha: 116, inclina: 18, peD: { dx: 170, dy: 0 }, peE: { dx: -170, dy: 0 }, bracoD: { ombro: 122, cotovelo: -20 }, bracoE: { ombro: 20, cotovelo: 20 } };
-  const relaxa: Pose = { ...D_GUARDA, x: 860, agacha: 0, inclina: -2, bracoD: { ombro: 10, cotovelo: 10 }, bracoE: { ombro: -6, cotovelo: 10 } };
-  const sentado: Pose = { ...DB, x: 860, agacha: 340, inclina: 14, cabeca: 14, peE: { dx: 240, dy: 0 }, peD: { dx: 290, dy: 0 }, bracoE: { ombro: 26, cotovelo: 26 }, bracoD: { ombro: 70, cotovelo: 70 } };
+  const ergue: Pose = { ...D_GUARDA, x: XE + 20, agacha: 40, inclina: -14, bracoD: { ombro: 170, cotovelo: 6 }, bracoE: { ombro: 156, cotovelo: 16 } };
+  const desce: Pose = { ...D_GUARDA, x: XE - 40, agacha: 100, inclina: 10, peD: { dx: 160, dy: 0 }, peE: { dx: -130, dy: 0 }, bracoD: { ombro: 70, cotovelo: -6 }, bracoE: { ombro: 56, cotovelo: 8 } };
+  if (t < CARGA) return kPose(t, [[ERGUE, defesa(XE)], [CORTE - 2, ergue, CURVA.antecipa], [CORTE + 2, desce, CURVA.sai], [CORTE + 22, { ...D_GUARDA, x: XE - 160 }, CURVA.exagera]]);
+  const XD = XE - 160;
+  const postura: Pose = { ...D_GUARDA, x: XD, agacha: 64, inclina: 6, bracoD: { ombro: 40, cotovelo: 30 }, bracoE: { ombro: 34, cotovelo: 40 } };
+  if (t < DASH2) return kPose(t, [[CARGA, { ...D_GUARDA, x: XD }], [CARGA + 14, postura, CURVA.exagera], [ANT2, postura], [DASH2, { ...postura, agacha: 110, inclina: 6, estica: 0.9 }, CURVA.entra]]);
+  const golpe: Pose = { ...D_GUARDA, x: 1380, agacha: 150, inclina: 14, peD: { dx: 170, dy: 0 }, peE: { dx: -150, dy: 0 }, bracoD: { ombro: 98, cotovelo: 0 }, bracoE: { ombro: 90, cotovelo: 6 } };
+  if (t < CHOQUE2) return kPose(t, [[DASH2, { ...postura, x: XD + 40, agacha: 90, inclina: 8 }], [CHOQUE2, golpe, CURVA.entra]]);
+  const final: Pose = { ...D_GUARDA, x: 940, agacha: 116, inclina: 18, peD: { dx: 170, dy: 0 }, peE: { dx: -170, dy: 0 }, bracoD: { ombro: 122, cotovelo: -20 }, bracoE: { ombro: 20, cotovelo: 20 } };
+  const relaxa: Pose = { ...D_GUARDA, x: 940, agacha: 0, inclina: -2, bracoD: { ombro: 10, cotovelo: 10 }, bracoE: { ombro: -6, cotovelo: 10 } };
+  const sentado: Pose = { ...DB, x: 940, agacha: 340, inclina: 14, cabeca: 14, peE: { dx: 240, dy: 0 }, peD: { dx: 290, dy: 0 }, bracoE: { ombro: 26, cotovelo: 26 }, bracoD: { ombro: 70, cotovelo: 70 } };
   return kPose(t, [
     [DEPOIS, final],
     [DEPOIS + 34, final],
@@ -274,16 +274,16 @@ const camera = (f: number, lp: Pose, dp: Pose): Cam => {
   else if (f < ANT1) c = olho(dp, -1, OLHO_D, ANT1);
   else if (f < CHOQUE1) c = { x: (lp.x + dp.x) / 2, y: 1060, zoom: k(f, [[ANT1, 0.95], [CHOQUE1, 1.15, CURVA.entra]]), rot: -3 };
   else if (f < ERGUE) c = { x: (lp.x + dp.x) / 2 + 40, y: 1000, zoom: k(f, [[CHOQUE1, 1.45], [CHOQUE1 + 8, 1.25, CURVA.sai], [ERGUE, 1.32]]), rot: 3 };
-  else if (f < CARGA) c = { x: k(f, [[ERGUE, (lp.x + dp.x) / 2], [POUSO, 1030]]), y: k(f, [[ERGUE, 1030], [MORTAL + 8, 960], [POUSO, 1030]]), zoom: k(f, [[ERGUE, 1.2], [CORTE, 1.3, CURVA.entra], [MORTAL + 6, 1.05], [POUSO, 1.0]]), rot: k(f, [[CORTE, 0], [CORTE + 4, -4]]) };
+  else if (f < CARGA) c = { x: k(f, [[ERGUE, (lp.x + dp.x) / 2], [POUSO, 1030]]), y: k(f, [[ERGUE, 1030], [MORTAL + 8, 960], [POUSO, 1030]]), zoom: k(f, [[ERGUE, 1.2], [CORTE, 1.08, CURVA.entra], [MORTAL + 6, 1.0], [POUSO, 0.98]]), rot: k(f, [[CORTE, 0], [CORTE + 4, -4]]) };
   else if (f < OLHO_L2) c = { x: (lp.x + dp.x) / 2, y: 1040, zoom: k(Math.floor(f / 2) * 2, [[CARGA, 0.92], [OLHO_L2, 1.2]]), rot: 0 };
   else if (f < OLHO_D2) c = olho(lp, 1, OLHO_L2, OLHO_D2);
   else if (f < ANT2) c = olho(dp, -1, OLHO_D2, ANT2);
-  else if (f < CHOQUE2) c = { x: 1120, y: 1000, zoom: k(f, [[ANT2, 0.95], [CHOQUE2, 1.3, CURVA.entra]]), rot: 7 };
+  else if (f < CHOQUE2) c = { x: (lp.x + dp.x) / 2, y: 1020, zoom: k(f, [[ANT2, 0.86], [CHOQUE2, 1.0, CURVA.entra]]), rot: 6 };
   else if (f < RONCO) c = { x: 1100, y: k(f, [[DEPOIS, 1060], [RONCO, 1080]]), zoom: k(f, [[DEPOIS, 0.95], [RONCO, 1.02]]), rot: 0 };
   else if (f < QUEDA + 14) c = { x: lp.x - 20, y: CHAO_Y - 520, zoom: k(f, [[RONCO, 1.45], [QUEDA + 14, 1.6]]), rot: 0 }; // close no ronco do Lucas
-  else if (f < RONCO_D) c = { x: 1100, y: 1100, zoom: k(f, [[QUEDA + 14, 1.08], [RONCO_D, 1.12]]), rot: 0 };
+  else if (f < RONCO_D) c = { x: 1100, y: 1160, zoom: k(f, [[QUEDA + 14, 1.0], [RONCO_D, 1.04]]), rot: 0 };
   else if (f < QUEDA_D + 14) c = { x: dp.x + 20, y: CHAO_Y - 520, zoom: k(f, [[RONCO_D, 1.45], [QUEDA_D + 14, 1.6]]), rot: 0 }; // close no ronco do Diego
-  else c = { x: 1100, y: 1120, zoom: k(f, [[QUEDA_D + 14, 1.08], [DURACAO, 1.16]]), rot: 0 };
+  else c = { x: 1100, y: 1180, zoom: k(f, [[QUEDA_D + 14, 1.0], [DURACAO, 1.07]]), rot: 0 };
   const s = [sh(CHOQUE1, 12, 24), ...HITS.map((h, i) => sh(h, 6, 10 + i * 4)), sh(POUSO, 8, 10), sh(IMPACTO_FIM, 24, 34), sh(QUEDA, 8, 10), sh(QUEDA_D, 8, 10)];
   return { ...c, x: c.x + s.reduce((a, b) => a + b.x, 0), y: c.y + s.reduce((a, b) => a + b.y, 0) };
 };
@@ -376,6 +376,7 @@ const Mundo: React.FC = () => {
   const smearL = (f >= DASH1 + 3 && f < CHOQUE1) || HITS.some((h) => f >= h - 2 && f < h + 1);
   const smearD = f >= CORTE - 1 && f < CORTE + 3;
   const final = f >= DASH2 && f < CHOQUE2;
+  const fantasmaFinal = false; // fantasmas no golpe final embolavam os dois (revisor)
   // fita do pé do Lucas (chutes) — 5 q de histórico
   const chutando = (f >= DASH1 + 6 && f < CHOQUE1 + 4) || HITS.some((h) => f >= h - 3 && f < h + 4) || (f >= DASH2 + 2 && f < CHOQUE2 + 1);
   const fitaPe: [number, number][] = chutando ? [0, 1, 2, 3, 4, 5].map((d) => posPe(animado(lucasBase, f - d, "D"), "D")) : [];
@@ -412,14 +413,14 @@ const Mundo: React.FC = () => {
         <g transform={camSvg}>
           {fogo > 0 ? <rect x={-2000} y={-1000} width={6000} height={4000} fill="#ff7a1a" opacity={0.05 * fogo} /> : null}
           {brilho > 0 ? <AuraForte x={dp.x} chao={CHAO_Y} altura={1000 * ESC} f={f} forca={brilho * 0.5} caos={0.2} cor={AURA_DIEGO.cor} clara={AURA_DIEGO.clara} id="lv3d" particulas={false} /> : null}
-          <Fumaca x={meio} y={CHAO_Y + 40} f={f} de={IMPACTO_FIM} dur={30} tamanho={0.9} />
+          <Fumaca x={meio} y={CHAO_Y + 60} f={f} de={IMPACTO_FIM} dur={28} tamanho={0.62} />
           <Rastro x={lp.x} y={CHAO_Y} dir={1} forca={smearL || final ? 0.9 : 0} f={f} />
           <Rastro x={dp.x} y={CHAO_Y} dir={-1} forca={(f >= DASH1 && f < CHOQUE1) || final ? 0.9 : 0} f={f} cor="#d4ffe6" />
           {smearD ? [3, 2].map((d) => <Boneco2D key={`sd${d}`} id={`sd${d}`} d={DIEGO} pose={animado(diegoBase, f - d, "D")} rosto={rostoD} opacidade={0.22} naMao={<Espada escala={0.9} />} naMaoGira />) : null}
-          {final ? <Boneco2D id="sdf" d={DIEGO} pose={animado(diegoBase, f - 3, "D")} rosto={rostoD} opacidade={0.15} naMao={<Espada escala={0.9} />} naMaoGira /> : null}
+          {fantasmaFinal ? <Boneco2D id="sdf" d={DIEGO} pose={animado(diegoBase, f - 3, "D")} rosto={rostoD} opacidade={0.15} naMao={<Espada escala={0.9} />} naMaoGira /> : null}
           <Boneco2D id="lv3-d" d={DIEGO} pose={dp} rosto={rostoD} naMao={<Espada escala={0.9} brilho={brilho} cor={AURA_DIEGO.cor} />} naMaoGira />
           {smearL ? [3, 2].map((d) => <Boneco2D key={`sl${d}`} id={`sl${d}`} d={LUCAS} pose={animado(lucasBase, f - d, "D")} rosto={rostoL} opacidade={0.22} />) : null}
-          {final ? <Boneco2D id="slf" d={LUCAS} pose={animado(lucasBase, f - 3, "D")} rosto={rostoL} opacidade={0.15} /> : null}
+          {fantasmaFinal ? <Boneco2D id="slf" d={LUCAS} pose={animado(lucasBase, f - 3, "D")} rosto={rostoL} opacidade={0.15} /> : null}
           <Fita pts={fitaPe} cor={fogo > 0.2 ? "#ff9a3a" : AURA_L} larg={34} />
           <Boneco2D id="lv3-l" d={LUCAS} pose={lp} rosto={rostoL} />
           <Chamas x={pdx} y={pdy - 20} f={f} intensidade={fogo} tamanho={1.1} />
@@ -436,10 +437,10 @@ const Mundo: React.FC = () => {
             </g>
           ))}
           {/* corte: fita verde da lâmina + arco branco largo que some em fade (6–10 q) */}
-          <CorteArco x={dp.x - 60} y={CHAO_Y - 560} r={520} de={285} ate={140} f={f} inicio={CORTE - 1} fim={CORTE + 10} dur={10} cor={AURA_DIEGO.cor} />
-          <CorteArco x={dp.x - 60} y={CHAO_Y - 560} r={470} de={285} ate={140} f={f} inicio={CORTE} fim={CORTE + 10} dur={10} />
+          <CorteArco x={dp.x - 110} y={CHAO_Y - 470} r={360} de={285} ate={140} f={f} inicio={CORTE - 1} fim={CORTE + 10} dur={10} cor={AURA_DIEGO.cor} />
+          <CorteArco x={dp.x - 110} y={CHAO_Y - 470} r={320} de={285} ate={140} f={f} inicio={CORTE} fim={CORTE + 10} dur={10} />
           {/* golpe final: dois arcos que se cruzam no contato */}
-          <CorteArco x={meio} y={CHAO_Y - 420} r={560} de={200} ate={340} f={f} inicio={CHOQUE2 - 2} fim={CHOQUE2 + 1} dur={4} cor={AURA_DIEGO.cor} />
+          <CorteArco x={meio + 80} y={CHAO_Y - 260} r={420} de={200} ate={330} f={f} inicio={CHOQUE2 - 2} fim={CHOQUE2 + 1} dur={4} cor={AURA_DIEGO.cor} />
           <Onomatopeia texto="VUSH!" x={lp.x + 40} y={posCabeca(lp)[1] - 260} f={f} de={MORTAL + 2} dur={18} cor="#ffffff" giro={8} tamanho={110} />
           <Poeira x={lp.x} y={CHAO_Y} f={f} de={POUSO} dur={18} />
           {/* final */}
@@ -450,7 +451,7 @@ const Mundo: React.FC = () => {
           <Poeira x={dp.x - 60} y={CHAO_Y} f={f} de={QUEDA_D} />
           {f >= POUSO + 10 && f < CARGA + 20 ? <Gota x={posCabeca(lp)[0] + 110} y={posCabeca(lp)[1] - 120} f={f} de={POUSO + 10} escala={0.7} /> : null}
           {(f >= RONCO && f < RONCO + 30) || (f >= RONCO_D && f < RONCO_D + 30) ? (
-            <Onomatopeia texto="ronc..." x={f < RONCO_D ? lp.x + 120 : dp.x - 120} y={CHAO_Y - 780} f={f} de={f < RONCO_D ? RONCO : RONCO_D} dur={30} cor="#ffffff" tamanho={80} giro={-4} />
+            <Onomatopeia texto="ronc..." x={f < RONCO_D ? lp.x + 120 : dp.x - 120} y={CHAO_Y - 820} f={f} de={f < RONCO_D ? RONCO : RONCO_D} dur={30} cor="#ffffff" tamanho={80} giro={-4} />
           ) : null}
         </g>
       </svg>
@@ -463,7 +464,7 @@ const Mundo: React.FC = () => {
 export const LutaV3: React.FC = () => {
   const f = useCurrentFrame();
   const inverte = f === CHOQUE1 + 1 || f === CORTE;
-  const preto = f >= DASH2 - 8 && f < DASH2 - 2; // tela preta seca antes do golpe final
+  const preto = f >= DASH2 - 5 && f < DASH2 - 2; // tela preta seca antes do golpe final
   return (
     <AbsoluteFill style={{ background: "#141018" }}>
       <AbsoluteFill style={{ filter: inverte ? "invert(1) contrast(1.4)" : undefined }}>
