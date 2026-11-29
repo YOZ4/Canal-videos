@@ -56,12 +56,12 @@ export const Osso: React.FC<{ a: V3; b: V3; r: number; cor: string; toon: THREE.
 export const Bola: React.FC<{ p: V3; r: number; cor: string; toon: THREE.Texture; escala?: V3; contorno?: boolean }> = ({ p, r, cor, toon, escala = [1, 1, 1], contorno = true }) => (
   <group position={p} scale={escala}>
     <mesh>
-      <sphereGeometry args={[r, 24, 18]} />
+      <sphereGeometry args={[r, 44, 32]} />
       <meshToonMaterial color={cor} gradientMap={toon} />
     </mesh>
     {contorno ? (
       <mesh>
-        <sphereGeometry args={[r + LINHA, 24, 18]} />
+        <sphereGeometry args={[r + LINHA, 44, 32]} />
         <meshBasicMaterial color={CONTORNO} side={THREE.BackSide} />
       </mesh>
     ) : null}

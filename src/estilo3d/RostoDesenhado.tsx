@@ -55,9 +55,13 @@ const desenha = (g: CanvasRenderingContext2D, r: Rosto, d: Design) => {
       g.stroke();
       continue;
     }
+    // olho menos aberto que 1 = PÁLPEBRA descendo sobre o olho de tamanho normal (cara de "meio fechado")
+    const lid = abre < 1;
+    const ryE = lid ? 66 : ry;
+    const lidY = lid ? ey - ryE + 2 * ryE * (1 - abre) * 0.85 : -1e9;
     g.save();
     g.beginPath();
-    g.ellipse(x, ey, rx, ry, 0, 0, Math.PI * 2);
+    g.ellipse(x, ey, rx, ryE, 0, 0, Math.PI * 2);
     g.fillStyle = "#ffffff";
     g.fill();
     g.clip();
@@ -75,22 +79,40 @@ const desenha = (g: CanvasRenderingContext2D, r: Rosto, d: Design) => {
     g.beginPath();
     g.arc(x + ox - 13, ey + oy - 8, 10, 0, Math.PI * 2);
     g.fill();
+    if (lid) {
+      g.fillStyle = d.pele;
+      g.fillRect(x - rx - 4, ey - ryE - 4, rx * 2 + 8, lidY - (ey - ryE) + 4);
+    }
     g.restore();
     g.strokeStyle = CONTORNO;
-    g.lineWidth = 8;
-    g.beginPath();
-    g.ellipse(x, ey, rx, ry, 0, 0, Math.PI * 2);
-    g.stroke();
-    // pálpebra de cima mais grossa (cara de desenho)
-    g.lineWidth = 12;
-    g.beginPath();
-    g.ellipse(x, ey, rx, ry, 0, 1.15 * Math.PI, 1.85 * Math.PI);
-    g.stroke();
+    if (lid) {
+      // contorno só da parte visível + linha grossa da pálpebra
+      const t0 = Math.asin(Math.max(-1, Math.min(1, (lidY - ey) / ryE)));
+      g.lineWidth = 8;
+      g.beginPath();
+      g.ellipse(x, ey, rx, ryE, 0, t0, Math.PI - t0);
+      g.stroke();
+      const half = rx * Math.cos(t0);
+      g.lineWidth = 13;
+      g.beginPath();
+      g.moveTo(x - half - 4, lidY);
+      g.quadraticCurveTo(x, lidY - 6, x + half + 4, lidY);
+      g.stroke();
+    } else {
+      g.lineWidth = 8;
+      g.beginPath();
+      g.ellipse(x, ey, rx, ry, 0, 0, Math.PI * 2);
+      g.stroke();
+      g.lineWidth = 12;
+      g.beginPath();
+      g.ellipse(x, ey, rx, ry, 0, 1.15 * Math.PI, 1.85 * Math.PI);
+      g.stroke();
+    }
   }
   // sobrancelhas (positivo = bravo: ponta de dentro desce)
   g.strokeStyle = d.sobrancelha;
   g.lineWidth = 15;
-  const by = ey - Math.max(ry, 30) - 26 - (r.sobrancelhaY ?? 0);
+  const by = ey - (abre < 1 ? 66 : Math.max(ry, 30)) - 26 - (r.sobrancelhaY ?? 0);
   for (const s of [-1, 1]) {
     const x = cx + s * dx;
     const a = ((r.sobrancelha ?? 0) * Math.PI) / 180;

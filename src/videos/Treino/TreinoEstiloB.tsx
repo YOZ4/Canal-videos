@@ -41,8 +41,8 @@ const vivo = (r: Rosto, f: number, sem: string, falaDe = -1, falaAte = -1): Rost
 // ---------------- poses 3D ----------------
 const BRACOS_CRUZADOS = (cabeca = 0, respira = 0): Pose3D => ({
   ...PE_EM_PE(),
-  maoE: [0.34, 2.3, 0.42],
-  maoD: [-0.3, 2.24, 0.46],
+  maoE: [0.34, 2.34, 0.5],
+  maoD: [-0.32, 2.2, 0.36],
   poloCotoveloE: [-1.3, 2.0, 0.6],
   poloCotoveloD: [1.3, 2.0, 0.6],
   cabeca,
@@ -91,7 +91,7 @@ const deFrente = (cab: V3, rotY: number, dist: number, dy = 0, lado = 0, fov = 4
 // cabeça do Lucas deitado (corpo girado -90° em X no banco)
 const CAB_DEITADO: V3 = [0, GY + 0.04, GZ - 3.49];
 // Diego em pé ao lado do banco
-const DIEGO_POS: V3 = [1.75, 0, -1.2];
+const DIEGO_POS: V3 = [2.2, 0, 0.4];
 const DIEGO_CAB: V3 = [DIEGO_POS[0], 3.49, DIEGO_POS[2]];
 
 type Plano = {
@@ -115,7 +115,7 @@ const plano = (f: number): Plano => {
   // A · 0–2.2 "Você coloca só a barra vazia no supino…" — 3/4 com push-in lento
   if (s < 2.2) {
     return {
-      cam: mao(dolly(s, 0, 2.2, { pos: [2.9, GY + 2.4, 1.4], alvo: [0, GY + 0.2, -1.4] }, { pos: [2.2, GY + 1.9, 0.2], alvo: [0, GY + 0.25, -1.6] }), f),
+      cam: mao(dolly(s, 0, 2.2, { pos: [2.7, GY + 2.9, -2.6], alvo: [0, GY + 0.35, -1.6] }, { pos: [2.1, GY + 2.4, -2.3], alvo: [0, GY + 0.35, -1.75] }), f),
       blur: 3,
       dist: kk(s, 0.2, 2.1, 0.4, 0.75),
       treme: 0.006,
@@ -126,6 +126,17 @@ const plano = (f: number): Plano => {
   // B · 2.2–4.26 "…e seu braço treme inteiro." — close extremo de cima no rosto, tremendo
   if (s < 4.26) {
     const desespero = s > 3.3;
+    if (s > 3.66) {
+      const mx: V3 = [0.56, GY + 0.75, BARRA_Z];
+      return {
+        cam: mao(dolly(s, 3.66, 4.26, { pos: [1.7, GY + 1.35, BARRA_Z + 1.0], alvo: mx, fov: 40 }, { pos: [1.45, GY + 1.2, BARRA_Z + 0.85], alvo: mx, fov: 38 }), f, 2.2),
+        blur: 9,
+        dist: 0.75 + Math.sin(f * 2.3) * 0.035,
+        treme: 0.04,
+        d: LUCAS,
+        rosto: R3(vivo(DESESPERO, f2, "bB")),
+      };
+    }
     return {
       cam: mao(dolly(s, 2.2, 4.26, { pos: [0.35, CAB_DEITADO[1] + 3.4, CAB_DEITADO[2] + 1.0], alvo: [0, CAB_DEITADO[1] + 0.3, CAB_DEITADO[2] + 0.25], fov: 40 }, { pos: [0.2, CAB_DEITADO[1] + 2.8, CAB_DEITADO[2] + 0.75], alvo: [0, CAB_DEITADO[1] + 0.3, CAB_DEITADO[2] + 0.2], fov: 38 }), f, 0.6 + (desespero ? 1.2 : 0.3)),
       blur: 9,
@@ -133,7 +144,6 @@ const plano = (f: number): Plano => {
       treme: desespero ? 0.03 : 0.016,
       d: LUCAS,
       rosto: R3(vivo(desespero ? DESESPERO : ESFORCO, f2, "bB")),
-      gota: s > 3.0 ? (s - 3.0) / 1.2 : -1,
     };
   }
   // C · 4.26–7.24 Diego: "Cachinho, isso aí é cabo de vassoura?", ri o Diego. — contra-plongée com push-in
@@ -161,22 +171,22 @@ const plano = (f: number): Plano => {
     const dd = 0.75;
     const ponta: V3 = [1.55, GY + dd, BARRA_Z];
     return {
-      cam: mao(dolly(s, 7.24, 9.7, { pos: [2.6, GY + dd + 0.55, BARRA_Z + 1.5], alvo: [1.15, GY + dd, BARRA_Z], fov: 40 }, { pos: [2.15, GY + dd + 0.35, BARRA_Z + 1.0], alvo: [1.25, GY + dd, BARRA_Z], fov: 38 }), f, 0.5),
+      cam: s < 8.05 ? mao(dolly(s, 7.24, 8.05, { pos: [4.6, GY + 1.9, -2.1], alvo: [0.55, GY + 0.4, -1.7], fov: 42 }, { pos: [4.2, GY + 1.7, -2.05], alvo: [0.55, GY + 0.4, -1.7], fov: 40 }), f, 0.5) : dolly(s, 8.3, 9.7, { pos: [4.2, GY + 1.7, -2.05], alvo: [0.55, GY + 0.4, -1.7], fov: 40 }, { pos: [4.0, GY + 1.6, -2.0], alvo: [0.55, GY + 0.4, -1.7], fov: 38 }),
       blur: 10,
       dist: dd,
       treme: 0.01,
       d: LUCAS,
       rosto: R3(vivo(ESFORCO, f2, "bD")),
-      rotulo: { p: ponta, texto: "20 KG", sub: "SÓ A BARRA", de: 7.5 },
+      rotulo: { p: ponta, texto: "20 KG", sub: "SÓ A BARRA", de: 7.62 },
     };
   }
   // E · 9.7–12.0 "O Topete treina peito todo santo dia" — Diego no supino, órbita lenta
   if (s < 12.0) {
     const t = (s - 9.7) * FPS_B;
     const rep = (Math.sin(t * 0.32) + 1) / 2; // repetições rápidas
-    const a = kk(s, 9.7, 12.0, 58, 34);
-    const r = 4.2;
-    const alvo: V3 = [0, 1.4, -1.2];
+    const a = kk(s, 9.7, 12.0, 52, 24);
+    const r = 3.8;
+    const alvo: V3 = [0, 1.5, -1.75];
     const ang = (a * Math.PI) / 180;
     return {
       cam: mao({ pos: [Math.sin(ang) * r, 3.6, alvo[2] + Math.cos(ang) * r], alvo, fov: 42 }, f),
@@ -191,7 +201,8 @@ const plano = (f: number): Plano => {
   // F · 12.0–14.0 "…e dorme cinco horas por noite." — close cansado + relógio (infográfico)
   if (s < 14.0) {
     const boceja = s > 12.9 && s < 13.7;
-    const extra: Extra3D = { d: DIEGO, pos: DIEGO_POS, rotY: -Math.PI / 2 + 0.5, pose: EM_PE(boceja ? -0.3 : 0.12, Math.sin(f * 0.08)), rosto: R3(boceja ? BOCEJO : vivo(CANSADO, f2, "bF")) };
+    const abreDepois = kk(s, 13.7, 13.85, 0.1, 1);
+    const extra: Extra3D = { d: DIEGO, pos: DIEGO_POS, rotY: -Math.PI / 2 + 0.5, pose: EM_PE(boceja ? -0.3 : 0.12, Math.sin(f * 0.08)), rosto: R3(boceja ? BOCEJO : s >= 13.7 ? { ...CANSADO, olhos: CANSADO.olhos * abreDepois, boca: (1 - abreDepois) * 0.6 } : vivo(CANSADO, f2, "bF")) };
     return {
       cam: mao(dolly(s, 12.0, 14.0, deFrente(DIEGO_CAB, -Math.PI / 2 + 0.5, 3.6, -0.3, -0.3, 40), deFrente(DIEGO_CAB, -Math.PI / 2 + 0.5, 3.0, -0.2, -0.2, 38)), f, 0.6),
       blur: 8,
@@ -201,7 +212,7 @@ const plano = (f: number): Plano => {
       rosto: R3(ROSTO_BASE),
       noSuporte: true,
       extra,
-      relogio: kk(s, 12.1, 12.9, 0, 1),
+      relogio: kk(s, 12.0, 12.3, 0, 1),
     };
   }
   // G · 14.0–15.0 "Você vai fazer diferente" — Lucas de pé, decidido, push-in
@@ -223,8 +234,8 @@ const Rotulo: React.FC<{ x: number; y: number; texto: string; sub: string; t: nu
   if (t <= 0) return null;
   const linha = Math.min(1, t * 3);
   const caixa = Math.max(0, Math.min(1, t * 3 - 0.6));
-  const tx = x - 300;
-  const ty = y - 380;
+  const tx = Math.max(200, Math.min(880, x - 300 < 200 ? x + 260 : x - 300));
+  const ty = Math.max(160, y - 420);
   const kg = Math.round(20 * Math.min(1, Math.max(0, t * 2 - 0.4)));
   return (
     <svg width={1080} height={1920} style={{ position: "absolute" }}>
@@ -249,9 +260,9 @@ const Relogio: React.FC<{ t: number }> = ({ t }) => {
   const sp = Math.min(1, t * 1.6);
   const horas = 5 * t;
   const a = (horas / 12) * Math.PI * 2;
-  const cx = 830;
-  const cy = 300;
-  const R = 110;
+  const cx = 190;
+  const cy = 760;
+  const R = 100;
   const arco = `M ${cx} ${cy - R} A ${R} ${R} 0 0 1 ${cx + Math.sin(a) * R} ${cy - Math.cos(a) * R}`;
   return (
     <svg width={1080} height={1920} style={{ position: "absolute" }}>
@@ -264,7 +275,7 @@ const Relogio: React.FC<{ t: number }> = ({ t }) => {
         ))}
         <line x1={cx} y1={cy} x2={cx + Math.sin(a) * (R - 30)} y2={cy - Math.cos(a) * (R - 30)} stroke="#1d1424" strokeWidth={12} strokeLinecap="round" />
         <circle cx={cx} cy={cy} r={14} fill="#1d1424" />
-        <text x={cx - 30} y={cy + R + 80} textAnchor="middle" fontFamily={FONTE_ROTULO} fontWeight={700} fontSize={64} fill="#ffd23f" stroke="#1d1424" strokeWidth={12} paintOrder="stroke">
+        <text x={cx + 40} y={cy + R + 72} textAnchor="middle" fontFamily={FONTE_ROTULO} fontWeight={700} fontSize={64} fill="#ffd23f" stroke="#1d1424" strokeWidth={12} paintOrder="stroke">
           {t > 0.4 ? `${Math.round(horas)} H DE SONO` : ""}
         </text>
       </g>
