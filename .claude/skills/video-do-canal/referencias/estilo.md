@@ -48,3 +48,17 @@
 - Fala português do Brasil; quer estimativa de tempo antes de tarefas grandes; quer sempre saber
   "o que ainda dá pra melhorar" no fim; gosta de comparar versões (mantenha v1/v2/v3).
 - Não copiar personagens, marcas ou @ de outros canais (referências usadas: rmhkaiser, Visar, Mr. Opus etc.).
+
+## Referências analisadas em 29/11 (5 vídeos) — o que aprender (sem copiar personagens/@)
+- **"E se… não sonha" (narrativa, 117 s, 1,5 s/plano)**: corpos 3D simples + **rosto 2D** (olhos/boca desenhados
+  no rosto, expressão muda durante o hold); câmera **nunca parada** (push-in lento em todo plano); pós-efeitos:
+  bloom, profundidade de campo, grão, vinheta; close extremo em objeto-chave (olho) como corte de impacto.
+- **Execução (luta, 9 s)**: personagens 2D em twos sobre **chão/cenário 3D** com câmera em ones; smear = arco
+  branco largo que dura 4–6 q e some em fade + fita colorida seguindo a lâmina; impacto = 1 q nanquim P&B
+  (respingos) → 1 q branco → golpe final → corte seco para preto (hold de 3 s).
+- **Corrida/mergulho (24 fps, 8 desenhos/s)**: perspectiva forçada — personagem vem do fundo até a câmera
+  (escala ×10) em twos, câmera inclina para vista de cima no salto; hold ~1 s antes e depois.
+- **Poraquê (documentário 3D, 2,6 s/plano)**: infográficos presos ao objeto (rótulo com linha), modo raio-X,
+  contador que soma (0,15 V → 46 V → 860 V), barra comparativa "QUASE 4×", cartão de título da espécie.
+- **Galinheiro (low-poly 3D, 141 s)**: mundo 3D simples, rótulos ancorados em objetos 3D, ícones (termômetro,
+  relógio 14 h/10 h), cartão final com pergunta. 3D em ones sem holds = cara de "jogo"; evitar isso no nosso.
