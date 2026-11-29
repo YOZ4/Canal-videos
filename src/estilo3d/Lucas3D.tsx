@@ -1,6 +1,8 @@
 import { useMemo } from "react";
 import * as THREE from "three";
 import type { Design } from "../estilo2d/personagens";
+import type { Rosto } from "../estilo2d/Boneco2D";
+import { RostoDesenhado } from "./RostoDesenhado";
 
 /**
  * Personagem 3D no visual do canal (mesmas cores/proporções do Boneco2D):
@@ -94,6 +96,8 @@ export type Rosto3D = {
   /** 0 = sorriso / 1 = dentes cerrados (esforço) / 2 = boca aberta */
   boca: 0 | 1 | 2;
   olhar?: [number, number];
+  /** se presente: rosto DESENHADO em 2D (estilo Boneco2D) sobre a cabeça, no lugar dos olhos/boca 3D */
+  desenho?: Rosto;
 };
 
 /** "3" da camiseta como textura (canvas) */
@@ -160,8 +164,9 @@ const Cabeca: React.FC<{ d: Design; r: Rosto3D; toon: THREE.Texture }> = ({ d, r
           <Bola p={[0.12, 0.46, 0.18]} r={0.26} escala={[1.4, 0.7, 1]} cor={d.corCabelo} toon={toon} />
         </group>
       )}
+      {r.desenho ? <RostoDesenhado r={r.desenho} d={d} R={R} /> : null}
       {/* olhos grandes: branco + íris + pupila + brilho */}
-      {[-1, 1].map((s) => (
+      {!r.desenho && [-1, 1].map((s) => (
         <group key={s} position={[s * 0.18, 0.02, R * 0.88]}>
           <mesh scale={[0.14, olhoH, 0.06]}>
             <sphereGeometry args={[1, 20, 16]} />
@@ -197,14 +202,14 @@ const Cabeca: React.FC<{ d: Design; r: Rosto3D; toon: THREE.Texture }> = ({ d, r
       {/* nariz */}
       <Bola p={[0, -0.1, R * 0.98]} r={0.05} cor={d.peleSombra} toon={toon} contorno={false} />
       {/* bochechas */}
-      {[-1, 1].map((s) => (
+      {!r.desenho && [-1, 1].map((s) => (
         <mesh key={s} position={[s * 0.3, -0.13, R * 0.82]} scale={[0.09, 0.05, 0.02]}>
           <sphereGeometry args={[1, 12, 10]} />
           <meshBasicMaterial color="#f2928f" transparent opacity={0.55} />
         </mesh>
       ))}
       {/* boca */}
-      {r.boca === 1 ? (
+      {r.desenho ? null : r.boca === 1 ? (
         <group position={[0, -0.25, R * 0.9]}>
           <mesh scale={[0.13, 0.05, 0.03]}>
             <sphereGeometry args={[1, 16, 10]} />

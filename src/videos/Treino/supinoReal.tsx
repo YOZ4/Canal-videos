@@ -202,7 +202,9 @@ export const SupinoReal: React.FC<{
   escura?: number;
   gota?: number; // 0..1 = gota de suor escorrendo
   extra?: Extra3D;
-}> = ({ frame, cam, dist, treme = 0, anilhas = 0, anilhaEntra = 1, musculo = 0, d = LUCAS, rosto, noSuporte, escura = 0, gota = -1, extra }) => {
+  /** "fundo" = só a academia; "frente" = banco/barra/personagens com fundo transparente (para desfocar o fundo à parte) */
+  camada?: "tudo" | "fundo" | "frente";
+}> = ({ frame, cam, dist, treme = 0, anilhas = 0, anilhaEntra = 1, musculo = 0, d = LUCAS, rosto, noSuporte, escura = 0, gota = -1, extra, camada = "tudo" }) => {
   const toon = useToon();
   const t2 = Math.floor(frame / 2);
   const jx = (random(`jx${t2}`) - 0.5) * treme;
@@ -226,21 +228,21 @@ export const SupinoReal: React.FC<{
   const luz = 1 - escura;
   return (
     <AbsoluteFill>
-      <ThreeCanvas width={width} height={height} camera={{ fov: 42, near: 0.05, far: 100 }} gl={{ antialias: true }}>
+      <ThreeCanvas width={width} height={height} camera={{ fov: 42, near: 0.05, far: 100 }} gl={{ antialias: true, alpha: camada === "frente" }}>
         <CameraRig cam={cam} />
-        <color attach="background" args={[luz > 0.5 ? "#2b2f3f" : "#12141c"]} />
+        {camada !== "frente" ? <color attach="background" args={[luz > 0.5 ? "#2b2f3f" : "#12141c"]} /> : null}
         <ambientLight intensity={0.55 * (0.35 + 0.65 * luz)} />
         <directionalLight position={[4, 7, 5]} intensity={1.15 * (0.25 + 0.75 * luz)} />
         <directionalLight position={[-5, 4, -6]} intensity={0.55} color="#9ad0ff" />
-        <Academia3D toon={toon} luz={luz} />
-        <BancoEBarra toon={toon} barra={barra} anilhas={anilhas} anilhaEntra={anilhaEntra} />
-        {!noSuporte ? (
+        {camada !== "frente" ? <Academia3D toon={toon} luz={luz} /> : null}
+        {camada !== "fundo" ? <BancoEBarra toon={toon} barra={barra} anilhas={anilhas} anilhaEntra={anilhaEntra} /> : null}
+        {camada !== "fundo" && !noSuporte ? (
           <group position={[0, GY, GZ]} rotation={[-Math.PI / 2, 0, 0]}>
             <Personagem3D d={d} pose={pose} rosto={rosto} />
           </group>
         ) : null}
-        {gota >= 0 && !noSuporte ? <Bola p={[0.3, GY + 0.62 - gota * 0.35, GZ - 3.45 + gota * 0.1]} r={0.05} escala={[1, 1.4, 1]} cor="#9fd8ff" toon={toon} /> : null}
-        {extra ? (
+        {camada !== "fundo" && gota >= 0 && !noSuporte ? <Bola p={[0.3, GY + 0.62 - gota * 0.35, GZ - 3.45 + gota * 0.1]} r={0.05} escala={[1, 1.4, 1]} cor="#9fd8ff" toon={toon} /> : null}
+        {camada !== "fundo" && extra ? (
           <group position={extra.pos} rotation={[0, extra.rotY, 0]}>
             <Personagem3D d={extra.d} pose={extra.pose} rosto={extra.rosto} />
           </group>
