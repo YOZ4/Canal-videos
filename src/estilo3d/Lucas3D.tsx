@@ -144,6 +144,16 @@ const Cabeca: React.FC<{ d: Design; r: Rosto3D; toon: THREE.Texture }> = ({ d, r
       {/* cabelo */}
       {d.cabelo === "cacheado" ? (
         cachos.map((p, i) => <Bola key={i} p={p} r={0.17} cor={i % 5 === 0 ? d.corCabeloSombra : d.corCabelo} toon={toon} />)
+      ) : d.cabelo === "longo" ? (
+        <group>
+          {/* topo + franja de lado + volume atrás + mechas até os ombros */}
+          <Bola p={[0, 0.14, -0.05]} r={R + 0.05} escala={[1.02, 0.8, 1]} cor={d.corCabelo} toon={toon} />
+          <Bola p={[-0.12, 0.34, 0.3]} r={0.22} escala={[1.5, 0.55, 0.7]} cor={d.corCabelo} toon={toon} />
+          <Bola p={[0, -0.25, -0.28]} r={0.42} escala={[1.15, 1.3, 0.6]} cor={d.corCabelo} toon={toon} />
+          {[-1, 1].map((sd) => (
+            <Osso key={sd} a={[sd * 0.43, 0.15, 0.08]} b={[sd * 0.45, -0.62, -0.02]} r={0.12} cor={d.corCabelo} toon={toon} />
+          ))}
+        </group>
       ) : (
         <group>
           <Bola p={[0, 0.16, -0.04]} r={R + 0.04} escala={[1, 0.78, 1]} cor={d.corCabelo} toon={toon} />

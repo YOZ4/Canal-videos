@@ -2,17 +2,20 @@
  * "E se você treinasse certo por 1 ano?" — cenas C01–C12 (roteiros/treino-1-ano-producao.md).
  * Tempos: segundos absolutos do roteiro (s); g = s*30 para os helpers de animação do canal.
  */
-import { AbsoluteFill, interpolate, random, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, interpolate, random, useCurrentFrame } from "remotion";
 import { Boneco2D, PERFIL_BASE, POSE_BASE, ROSTO_BASE, posCabeca, type Pose, type Rosto } from "../../estilo2d/Boneco2D";
 import { CHAO_Y } from "../../estilo2d/Cenario2D";
 import { Brilhos, Gota, Impacto, Simbolo } from "../../estilo2d/Efeitos2D";
 import { OndaChoque } from "../../estilo2d/EfeitosLuta";
-import { CURVA, andarPerfil, k, respira, tremor } from "../../estilo2d/anim";
+import { CURVA, k, respira, tremor } from "../../estilo2d/anim";
 import { BIA, CONTORNO, DIEGO, LUCAS } from "../../estilo2d/personagens";
 import { Placar, Rotulo2, Selo } from "../../estilo2d/UI";
+import { kk } from "./supinoReal";
 import { Palco, ROSTO_DIEGO, Som, vivo } from "../Cacadores/comum";
 import { Academia, Barra2D, COR, CalendarioSemana, Coberta, FundoExplicacao, Lua, Prato, QuartoLucas, Relogio, Travesseiro } from "./cenario";
-import { SupinoOrbita, pontosSupino } from "./supino3d";
+import { CAM_GANCHO, GY, SupinoReal, orbita, orbitaEntre } from "./supinoReal";
+import { PE_EM_PE, type Rosto3D } from "../../estilo3d/Lucas3D";
+import { fala } from "../../estilo2d/anim";
 import { S, T, TF } from "./tempo";
 
 type P = { de: number };
@@ -24,7 +27,6 @@ const useT = (de: number) => {
 /** segundos absolutos → frame local da cena (para Selo, Placar, Rotulo2, Som) */
 const L = (sAbs: number, de: number) => Math.max(0, S(sAbs) - de);
 
-const ESFORCO: Rosto = { ...ROSTO_BASE, olhos: 0.45, sobrancelha: 16, sobrancelhaY: -2, sorriso: -0.5, boca: 0.22 };
 const DETERMINADO: Rosto = { ...ROSTO_BASE, sobrancelha: 14, sorriso: 0.35, canto: 0.4 };
 const SURPRESO: Rosto = { ...ROSTO_BASE, olhos: 1.28, sobrancelha: -10, sobrancelhaY: 20, boca: 0.45, sorriso: 0 };
 const ORGULHOSO: Rosto = { ...ROSTO_BASE, sobrancelha: 10, sorriso: 0.9, canto: 0.8, olhos: 0.85 };
@@ -35,11 +37,14 @@ const CANSADO: Rosto = { ...ROSTO_DIEGO, olhos: 0.45, sobrancelha: -14, sobrance
 
 const frente = (x: number, extra: Partial<Pose> = {}): Pose => ({ ...POSE_BASE, escala: 0.72, y: CHAO_Y, x, ...extra });
 
-/** câmera fixa do gancho (C01 início = C12 fim = loop) */
-const CAM_LOOP = (() => {
-  const p = pontosSupino(18, 0.15).barra;
-  return { x: p.x - 60, y: p.y + 40, zoom: 1.7 };
-})();
+/** expressões dos personagens 3D (mesmas intenções do 2D) */
+const pisca3D = (r: Rosto3D, g: number, sem: string): Rosto3D => {
+  const p = random(`${sem}${Math.floor(g / 75)}`) * 60;
+  return { ...r, olhos: g % 75 > p && g % 75 < p + 4 ? 0.08 : r.olhos };
+};
+const R3_ESFORCO: Rosto3D = { olhos: 0.45, sobrancelha: 18, boca: 1 };
+const R3_DETERMINADO: Rosto3D = { olhos: 1, sobrancelha: 12, boca: 0 };
+const R3_ORGULHOSO: Rosto3D = { olhos: 0.85, sobrancelha: 10, boca: 0, olhar: [0, -0.3] };
 
 /** pessoa deitada na cama (perfil girado -90°): âncora = pés */
 const Deitado: React.FC<{ x: number; y: number; d: typeof LUCAS; musculo?: number; g: number; rosto: Rosto; id: string }> = ({ x, y, d, musculo = 0, g, rosto, id }) => (
@@ -70,30 +75,24 @@ const Zzz: React.FC<{ x: number; y: number; g: number }> = ({ x, y, g }) => (
 // C01 · 0.00–4.26 — gancho: barra vazia, braço tremendo (3D: meia órbita)
 // =====================================================================
 export const C01: React.FC<P> = ({ de }) => {
-  const { s, g, f } = useT(de);
+  const { s, f } = useT(de);
   const ligado = s >= 0.1;
-  const yaw = k(s, [[0, 18], [2.2, 18], [4.1, 64, CURVA.suave]]);
-  const zoom = k(s, [[0, 1.7], [2.2, 1.78], [4.1, 1.08, CURVA.suave]]);
-  const sobe = k(s, [[0.1, 0.12], [4.2, 0.55, CURVA.suave]]);
-  const pts = pontosSupino(yaw, sobe);
-  const centroPlano = { x: pts.ancora.x - 330, y: pts.ancora.y - 160 };
-  const t = k(s, [[2.2, 0], [4.1, 1, CURVA.suave]]);
-  const cam = { x: CAM_LOOP.x + (centroPlano.x - CAM_LOOP.x) * t, y: CAM_LOOP.y + (centroPlano.y - CAM_LOOP.y) * t, zoom };
+  const dist = kk(s, 0.1, 4.2, 0.45, 0.92);
+  // close lateral (rosto + braço tremendo) → meia órbita até o plano 3/4 do banco
+  const cam = s < 2.2 ? CAM_GANCHO() : orbitaEntre((s - 2.2) / 1.9, [84, 3.0, GY + 1.45, [0, GY + 0.05, -1.64]], [36, 5.6, 4.4, [0, 1.25, -1.0]]);
   const flash = interpolate(s, [0.1, 0.13, 0.4], [0, 0.5, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <>
-      <Palco cam={cam} parado>
-        <SupinoOrbita
-          f={g}
-          cam={{ yaw, zoom: 1, x: 0, y: 0 }}
-          sobe={sobe}
-          treme={ligado ? 7 : 0}
-          rosto={{ ...ESFORCO, olhos: ESFORCO.olhos * (Math.sin(g * 0.13) > 0.97 ? 0.2 : 1) }}
-          noSuporte={!ligado}
-          escura={ligado ? 0 : 0.6}
-          extra={ligado ? <Gota x={pts.cabeca.x + 70} y={pts.cabeca.y - 90 + Math.min(60, Math.max(0, s - 3.6) * 60)} f={f} de={L(3.6, de)} escala={0.8} /> : null}
-        />
-      </Palco>
+      <SupinoReal
+        frame={f + de}
+        cam={cam}
+        dist={dist}
+        treme={ligado ? 0.014 : 0}
+        rosto={pisca3D(R3_ESFORCO, (f + de) / 2, "c01")}
+        noSuporte={!ligado}
+        escura={ligado ? 0 : 0.6}
+        gota={s > 3.6 ? (s - 3.6) / 0.66 : -1}
+      />
       {flash > 0 ? <AbsoluteFill style={{ background: "#fff", opacity: flash }} /> : null}
       <Som src="rangido" de={L(0.2, de)} volume={0.5} />
       <Som src="respiracao" de={L(2.6, de)} volume={0.55} />
@@ -223,9 +222,7 @@ export const C03: React.FC<P> = ({ de }) => {
             <Placar titulo="A BARRA PESA" valor={`${Math.round(k(s, [[7.6, 0], [8.6, 20, CURVA.sai]]))} kg`} x={540} y={1150} de={L(7.6, de)} />
           </>
         ) : parte === 1 ? (
-          <Palco cam={{ x: 330, y: 1180, zoom: 0.92 }} parado>
-            <SupinoOrbita f={g} cam={{ yaw: 62, zoom: 1, x: 0, y: 0 }} sobe={0.5 + 0.5 * Math.sin(g * 0.45)} anilhas={4} d={DIEGO} rosto={{ ...ROSTO_DIEGO, canto: 1, sobrancelha: 10, olheiras: 0.3 }} />
-          </Palco>
+          <SupinoReal frame={g * 2} cam={orbita(28, 5.8, 4.7, [0, 1.2, -1.1])} dist={0.78 + 0.34 * Math.sin(g * 0.45)} anilhas={4} d={DIEGO} rosto={{ olhos: 0.6, sobrancelha: 8, boca: 0 }} />
         ) : parte === 2 ? (
           <AbsoluteFill>
             <svg width={1080} height={1920}>
@@ -305,12 +302,10 @@ export const C05: React.FC<P> = ({ de }) => {
   const { s, g, f } = useT(de);
   if (s < 21.6) {
     const entra = k(s, [[19.0, 0], [19.5, 1, CURVA.sai]]);
-    const sobe = s < 19.6 ? 0.95 : 0.55 + 0.45 * Math.sin((s - 19.6) * 3.2 + Math.PI / 2);
+    const dist = s < 19.6 ? 1.1 : 0.78 + 0.32 * Math.sin((s - 19.6) * 3.2 + Math.PI / 2);
     return (
       <>
-        <Palco cam={{ x: 300, y: 1150, zoom: 0.95 }} parado>
-          <SupinoOrbita f={g} cam={{ yaw: 34, zoom: 1, x: 0, y: 0 }} sobe={sobe} anilhas={s >= 19.0 ? 1 : 0} anilhaEntra={entra} rosto={vivo(DETERMINADO, g, "c05a")} />
-        </Palco>
+        <SupinoReal frame={g * 2} cam={orbita(28, 5.6, 4.6, [0, 1.25, -1.1])} dist={dist} anilhas={s >= 19.0 ? 1 : 0} anilhaEntra={entra} rosto={pisca3D(R3_DETERMINADO, g, "c05")} />
         <Selo texto="2 SEMANAS" de={L(18.8, de)} ate={L(21.5, de)} cor="#2f6fd6" />
         <Rotulo2 texto="+ PESO ↑" x={760} y={560} de={L(20.0, de)} tamanho={84} cor="#5fe08a" />
         <Som src="encaixe" de={L(19.4, de)} volume={0.5} />
@@ -709,38 +704,43 @@ export const C10: React.FC<P> = ({ de }) => {
 export const C11: React.FC<P> = ({ de }) => {
   const { s, g } = useT(de);
   if (s < 70.7) {
-    const yaw = k(s, [[64.4, 18], [66.6, 64, CURVA.suave]]);
-    const zoom = k(s, [[64.4, 1.7], [66.6, 0.95, CURVA.suave]]);
-    const sobe = 0.55 + 0.45 * Math.sin((s - 64.4) * 2.2 + Math.PI / 2);
-    const pts = pontosSupino(yaw, sobe);
-    const t = k(s, [[64.4, 0], [66.6, 1, CURVA.suave]]);
-    const plano = { x: pts.ancora.x - 330 + 120 * k(s, [[67.4, 0], [68.2, 1, CURVA.suave]]), y: pts.ancora.y - 160 };
-    const cam = { x: CAM_LOOP.x + (plano.x - CAM_LOOP.x) * t, y: CAM_LOOP.y + (plano.y - CAM_LOOP.y) * t, zoom };
-    // Bia: entra andando de perfil (da direita), para e vira 3/4
-    const BX0 = 1300;
-    const BX1 = 790;
+    const dist = 0.78 + 0.34 * Math.sin((s - 64.4) * 2.2 + Math.PI / 2);
+    // mesma ideia do gancho, agora com 80 kg: vem dos pés, alto, e gira pro lado
+    const cam =
+      s < 67.0
+        ? orbitaEntre((s - 64.4) / 2.2, [8, 6.4, 5.2, [0, 1.25, -1.0]], [34, 5.4, 4.5, [0.35, 1.35, -0.8]])
+        : orbitaEntre((s - 67.0) / 1.3, [34, 5.4, 4.5, [0.35, 1.35, -0.8]], [16, 7.6, 6.1, [0.6, 1.55, -1.9]]);
+    // Bia 3D: entra andando pela direita, para, vira e pergunta
     const anda = s >= 67.4 && s < 68.3;
-    const bx = k(s, [[67.4, BX0], [68.3, BX1, CURVA.sai]]);
-    const w = andarPerfil(g, anda ? 1 : 0);
+    const bx = kk(s, 67.4, 68.3, 4.4, 1.55, Easing.out(Easing.cubic));
+    const passo = Math.sin(g * 0.55);
     const falaDe = T("Esse aí") / 2;
     const falaAte = TF("Capitão América") / 2;
-    const bia: Pose =
-      s < 68.3
-        ? { ...PERFIL_BASE, lado: -1, escala: 0.64, x: bx, y: 1500 - (anda ? w.bob * 0.4 : 0), peE: w.peE, peD: w.peD, bracoE: w.bracoE, bracoD: w.bracoD }
-        : { ...POSE_BASE, escala: 0.64, x: BX1, y: 1500, vira: -0.5, bracoD: { ombro: 40, cotovelo: -120 }, maoD: "aberta", cabeca: -4 };
+    const falando = g >= falaDe && g < falaAte && fala(g, "bia3") > 0.3;
+    const biaPose = anda
+      ? { ...PE_EM_PE(), peE: [-0.22, 0.1 + Math.max(0, passo) * 0.25, passo * 0.35] as [number, number, number], peD: [0.22, 0.1 + Math.max(0, -passo) * 0.25, -passo * 0.35] as [number, number, number], maoE: [-0.6, 1.5, -passo * 0.4] as [number, number, number], maoD: [0.6, 1.5, passo * 0.4] as [number, number, number] }
+      : { ...PE_EM_PE(), maoE: [-0.08, 2.35, 0.42] as [number, number, number], maoD: [0.08, 2.35, 0.42] as [number, number, number], respira: Math.sin(g * 0.12) };
     return (
       <>
-        <Palco cam={cam} parado>
-          <SupinoOrbita
-            f={g}
-            cam={{ yaw, zoom: 1, x: 0, y: 0 }}
-            sobe={sobe}
-            anilhas={4}
-            musculo={1}
-            rosto={vivo(ORGULHOSO, g, "c11l")}
-            extra={s >= 67.4 ? <Boneco2D id="c11b" d={BIA} pose={bia} rosto={vivo({ ...ROSTO_BASE, olhos: 1.18, sorriso: 0.7, sobrancelhaY: 12, olhar: [-1, 0.3] }, g, "c11b", falaDe, falaAte)} /> : null}
-          />
-        </Palco>
+        <SupinoReal
+          frame={g * 2}
+          cam={cam}
+          dist={dist}
+          anilhas={4}
+          musculo={1}
+          rosto={pisca3D(R3_ORGULHOSO, g, "c11")}
+          extra={
+            s >= 67.4
+              ? {
+                  d: BIA,
+                  pos: [bx, 0, -2.9],
+                  rotY: anda ? -Math.PI / 2 : kk(s, 68.3, 68.7, -Math.PI / 2, -0.25),
+                  pose: biaPose,
+                  rosto: pisca3D({ olhos: 1.15, sobrancelha: -8, boca: falando ? 2 : 0, olhar: [-0.6, 0] }, g, "bia"),
+                }
+              : undefined
+          }
+        />
         <Selo texto="1 ANO DEPOIS" de={L(64.5, de)} ate={L(67.3, de)} cor="#ff9b2f" />
         <Placar titulo="NA BARRA" valor={`${Math.round(k(s, [[65.8, 20], [66.8, 80, CURVA.sai]]))} kg`} x={540} y={360} de={L(65.8, de)} ate={L(67.3, de)} />
         <Som src="anilhas" de={L(65.8, de)} volume={0.55} />
@@ -770,9 +770,7 @@ export const C12: React.FC<P> = ({ de }) => {
     // mesmo enquadramento do primeiro quadro do C01 (loop)
     return (
       <>
-        <Palco cam={CAM_LOOP} parado>
-          <SupinoOrbita f={g} cam={{ yaw: 18, zoom: 1, x: 0, y: 0 }} sobe={0.15} rosto={ROSTO_BASE} noSuporte escura={0.6} />
-        </Palco>
+        <SupinoReal frame={g * 2} cam={CAM_GANCHO()} dist={0.45} rosto={R3_ESFORCO} noSuporte escura={0.6} />
         <Som src="rangido" de={L(75.8, de)} volume={0.5} />
       </>
     );
