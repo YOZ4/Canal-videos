@@ -200,7 +200,8 @@ export const Cozinha: React.FC = () => (
 );
 
 /** Rua à noite (externa). Chão em CHAO_Y; ocupa x -600..2600. */
-export const RuaNoite: React.FC<{ camX?: number }> = ({ camX = 0 }) => (
+/** semChao: só céu e prédios (o chão/postes vêm do Chao3D) */
+export const RuaNoite: React.FC<{ camX?: number; semChao?: boolean }> = ({ camX = 0, semChao = false }) => (
   <g>
     <defs>
       <linearGradient id="ceuNoite" x1="0" x2="0" y1="0" y2="1">
@@ -221,7 +222,7 @@ export const RuaNoite: React.FC<{ camX?: number }> = ({ camX = 0 }) => (
       ))}
     </g>
     {/* postes */}
-    {[-200, 700, 1600, 2500].map((x, i) => (
+    {semChao ? null : [-200, 700, 1600, 2500].map((x, i) => (
       <g key={i}>
         <path d={`M ${x - 260} ${CHAO_Y} L ${x + 260} ${CHAO_Y} L ${x + 70} ${CHAO_Y - 720} L ${x - 70} ${CHAO_Y - 720} Z`} fill="#ffe9a8" opacity={0.12} />
         <rect x={x - 10} y={CHAO_Y - 760} width={20} height={760} fill="#1d1d2c" />
@@ -229,11 +230,15 @@ export const RuaNoite: React.FC<{ camX?: number }> = ({ camX = 0 }) => (
         <ellipse cx={x} cy={CHAO_Y - 745} rx={40} ry={12} fill="#ffe9a8" />
       </g>
     ))}
-    <rect x={-2000} y={CHAO_Y - 20} width={6000} height={1200} fill="#26243a" />
-    <rect x={-2000} y={CHAO_Y - 26} width={6000} height={14} fill="#3b3856" />
-    {new Array(30).fill(0).map((_, i) => (
-      <rect key={i} x={-2000 + i * 220} y={CHAO_Y + 210} width={120} height={14} rx={7} fill="#e8d36b" opacity={0.8} />
-    ))}
+    {semChao ? null : (
+      <>
+        <rect x={-2000} y={CHAO_Y - 20} width={6000} height={1200} fill="#26243a" />
+        <rect x={-2000} y={CHAO_Y - 26} width={6000} height={14} fill="#3b3856" />
+        {new Array(30).fill(0).map((_, i) => (
+          <rect key={i} x={-2000 + i * 220} y={CHAO_Y + 210} width={120} height={14} rx={7} fill="#e8d36b" opacity={0.8} />
+        ))}
+      </>
+    )}
   </g>
 );
 
