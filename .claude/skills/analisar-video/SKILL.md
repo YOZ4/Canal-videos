@@ -1,32 +1,63 @@
 ---
 name: analisar-video
-description: Analisa um vídeo quadro a quadro (referência de outro canal, um vídeo nosso ou um clipe de movimento) e diz o que dá para aprender/reproduzir no estilo do canal. Use quando o usuário mandar um vídeo e pedir para analisar, comparar com o nosso, dizer se dá para reproduzir, estudar movimento/animação/ritmo, ou "o que está diferente".
+description: Analisa um vídeo quadro a quadro (referência de outro canal, um vídeo nosso ou um clipe de movimento) e diz o que dá para aprender/reproduzir no estilo do canal, já traduzido em parâmetros de Remotion. Use quando o usuário mandar um vídeo e pedir para analisar, comparar com o nosso, dizer se dá para reproduzir, estudar movimento/animação/ritmo, ou "o que está diferente".
 ---
 
 # Analisar vídeo
 
 Eu não "assisto" vídeo: vejo quadros parados. Por isso o método é sempre extrair quadros + números e ler com
 cuidado. Responda em português, direto, e termine dizendo **o que dá pra aproveitar e quanto tempo leva**.
+Objetivo final: sair da análise com instruções concretas para o Remotion que **evitem movimento robótico** e
+**problemas de 3D** (efeito "papel").
 
 ## 1. Extrair (sempre igual)
 ```bash
-bash .claude/skills/analisar-video/scripts/analisar.sh <video> <scratchpad>/analise-<nome>
+S=<scratchpad>/analise-<nome>
+bash .claude/skills/analisar-video/scripts/analisar.sh <video> $S
+python3 .claude/skills/analisar-video/scripts/cadencia.py <video> > $S/cadencia.txt     # vídeo todo
 ```
-Gera `info.txt` (duração, resolução, fps, nº de cortes e tempo médio por plano, volume, pausas), `folha_XX.png`
-(quadros com o tempo), `cortes.png` (1 quadro por plano) e 4 quadros inteiros. Leia `info.txt` e **todas** as folhas.
+- `analisar.sh` → `info.txt` (duração, resolução, FPS do arquivo, nº de cortes e s/plano, volume, pausas),
+  `folha_XX.png` (quadros com o tempo), `cortes.png` (1 quadro por plano), 4 quadros inteiros.
+- `cadencia.py` → **cadência real** da animação (ver 3.1). Para um trecho: `cadencia.py <video> <ini_s> <fim_s>`.
+Leia `info.txt`, `cadencia.txt` e **todas** as folhas.
 
 ## 2. Aprofundar onde importa
-- **Movimento** (corrida, golpe, pulo, gesto): tira densa no trecho, 10–25 fps:
-  `ffmpeg -ss <t> -t <dur> -i <v> -vf "fps=15,scale=200:-1,tile=10x3" -frames:v 1 tira.png`
-  Conte poses-chave, antecipação, exagero, quadros "segurados" (hold), animação em 2s, borrão/smear.
+- **Movimento** (corrida, golpe, pulo, freada, gesto): tira densa no trecho, no FPS do arquivo ou 10–25 fps:
+  `ffmpeg -ss <t> -t <dur> -i <v> -vf "fps=15,scale=200:-1,tile=10x3" -frames:v 1 $S/tira.png`
+  Com recorte no personagem (melhor para ver detalhes): `-vf "crop=<w>:<h>:<x>:<y>,fps=15,scale=200:-1,tile=10x3"`.
+- **Casca de cebola** (sobrepõe 8 quadros: mostra arcos e quem lidera/segue numa imagem só; use num trecho
+  de movimento, não num hold): `ffmpeg -ss <t> -i <v> -vf "tmix=frames=8:weights='1 1 1 1 1 1 1 1'" -frames:v 1 $S/cebola.png`.
 - **Detalhe de estilo**: quadro inteiro (`quadro_*.png`) — contorno, olhos, proporção, textura, luz.
-- **Áudio**: se tiver fala, compare `silencedetect` com o ritmo dos cortes; volume médio (nosso alvo: ~ -17 dB).
+- **Áudio**: compare pausas (`silencedetect`) com os cortes; volume médio (nosso alvo: ~ -17 dB).
 
 ## 3. O que observar (checklist)
-1. **Ritmo**: segundos por plano; onde acelera (tensão) e onde respira.
+1. **Ritmo de edição**: segundos por plano; onde acelera (tensão) e onde respira.
+
+   **3.1 Cadência real × FPS do arquivo** (ver `cadencia.txt`):
+   - Anote: FPS do arquivo; **desenhos/s** de fato; trechos em **ones / twos / threes**; **holds** (pose segurada,
+     com início/fim e duração); **explosões** (picos de movimento: impacto, smear, chicote).
+   - Padrão a procurar: *hold → antecipação curta → explosão em ones → hold de assentamento*. Isso é o que tira o
+     ar robótico; cadência constante o tempo todo = robótico.
+   - Cuidado: cena com câmera parada e personagem pequeno pode "parecer hold"; confirme na tira recortada.
 2. **Personagens**: proporção (cabeça/corpo), contorno, olhos, cores, expressões, quantas vistas aparecem.
 3. **Animação**: fluidez (quadro a quadro vs. pose a pose), antecipação/exagero, efeitos (rastro, impacto, linhas).
-4. **Câmera**: planos (aberto/close), movimento (push-in, chicote, órbita), tremor; se gira em volta de personagem → no nosso, isso pede **3D** (`src/estilo3d/`).
+
+   **3.2 Quem lidera e quem segue (follow-through / overlap)** — nos trechos de corrida, soco, pulo, freada:
+   - Ordem de movimento: **quadril/tronco → cabeça → braços → mãos → cabelo/roupa/acessórios**. Anote o atraso de
+     cada parte em **quadros** (ex.: cabeça +2, braços +3, cabelo +5) e quanto cada uma passa do ponto e volta.
+   - **Absorção do impacto ao parar/aterrissar**: joelhos dobram? quadril desce? quantos quadros até assentar?
+     tem squash? (evitar joelho travado e "parada seca").
+   - Arcos: mãos, cabeça e pés fazem curva (bom) ou linha reta (robótico)?
+4. **Câmera**: planos (aberto/close), movimento (push-in, chicote, órbita), tremor.
+
+   **3.3 Quando a cena pede 3D** (no nosso, `src/estilo3d/` + `--gl=swangle`):
+   - câmera **gira/orbita** em volta do personagem ou objeto (no 2D vira "papel");
+   - **perspectiva forçada / profundidade forte** (coisa vindo na direção da câmera, corredor, rua em fuga);
+   - **objetos/destroços com volume** no espaço (barra com anilhas, tijolos girando, pedras voando em 3D);
+   - **ângulos difíceis** (de cima, contra-plongée extremo, deitado) onde o 2D ficaria torto.
+   - **Como casar 3D com 2D**: toon de 3 tons (cel-shading) + contorno pela casca invertida, mesmas cores/proporções
+     do `personagens.ts`, mesma luz principal e cor de sombra; se o 2D da cena está em twos, **anime o 3D em twos
+     também** (`Math.floor(frame / 2) * 2` nas poses; câmera pode ficar em ones); mesmo acabamento (grão, névoa).
 5. **Cenário e acabamento**: paleta, textura/grão, névoa, sombras, quantidade de detalhes e piadas visuais.
 6. **Texto na tela**: legenda (tamanho, posição, destaque), selos, placares, onomatopeias.
 7. **Som**: trilha, efeitos, silêncios, volume.
@@ -34,11 +65,28 @@ Gera `info.txt` (duração, resolução, fps, nº de cortes e tempo médio por p
 ## 4. Comparar com o nosso (quando pedirem)
 Monte uma imagem lado a lado referência × nosso no mesmo momento e salve em `out/`:
 `ffmpeg -i ref.png -i nosso.png -filter_complex hstack out/comparacao-<nome>.png` (envie ao usuário).
+Rode `cadencia.py` nos dois e compare desenhos/s, holds e explosões.
 
 ## 5. Responder
-- **O que é** o vídeo (1–2 linhas, com números: duração, cortes, s/plano).
+- **O que é** o vídeo (1–2 linhas, com números: duração, cortes, s/plano, FPS × desenhos/s).
 - **O que dá pra reproduzir bem**, **o que dá parcialmente** (com % honesto) e **o que não dá** (e por quê).
 - **Diferenças vs. o nosso**, por ordem de impacto.
+- **Tradução para Remotion** (uma linha por achado, no formato *achado → como fazer*):
+  - movimento com peso/quique → `spring({ frame: f - ini, fps, config: { damping, stiffness, mass } })`
+    (pesado: mass↑ damping↑; leve/elástico: damping↓); câmera, deslocamentos e HUD → `interpolate` +
+    `Easing.bezier/inOut(cubic)` (nunca linear); no nosso kit: `k()`, `kPose()`, `CURVA.antecipa/exagera/quica`.
+  - cadência → twos `Math.floor(frame / 2) * 2` (ou threes `/3`) só nos trechos que a referência usa; **holds**
+    = repetir a pose N quadros; explosão em ones no impacto.
+  - follow-through → atrasar partes em quadros (`pose(f - 2)` na cabeça, `f - 3..4` nos braços, `balancoCabelo`
+    no cabelo); overshoot com `CURVA.exagera` ou spring com damping baixo.
+  - variação orgânica → `random('seed')` / `noise2D` na amplitude e duração de cada ciclo (nunca loop idêntico).
+  - 3D → quais cenas, câmera (órbita/posição+alvo), e o casamento visual do item 3.3.
+- **Quem age em cada ponto** (indique ao lado de cada item):
+  - **roteiro** (mudar fala/estrutura/ritmo de narração) → skill `roteiro-de-deus`;
+  - **animação/cena/câmera/3D** → skill `video-do-canal` (ou `roteiro-imagens-remotion` quando vier Roteiro 1 + imagens);
+  - **revisão** (conferir depois de aplicar) → esta skill (`analisar-video`) nas revisões 1 e 2;
+  - **som** (trilha, efeitos, volume) → `video-do-canal` (seção de som).
+  (Se forem criados agentes em `.claude/agents/`, use estes mesmos papéis: roteirista, animador, revisor, som.)
 - **Plano**: o que aplicar, estimativa de tempo, e pergunte só o que for decisão dele (ex.: mudar aparência dos personagens).
 - Regras: nunca copiar personagens, marcas ou @ de outros canais; avisar se o vídeo usa obra protegida.
 - Se o vídeo for referência nova importante, registre o aprendizado em `.claude/skills/video-do-canal/referencias/estilo.md`.
@@ -46,3 +94,10 @@ Monte uma imagem lado a lado referência × nosso no mesmo momento e salve em `o
 ## Limites a dizer quando perguntarem
 - Sem transcrição automática aqui (rede bloqueia Whisper): fala só pelo roteiro/pausas.
 - Links do YouTube/TikTok não baixam: peça o arquivo (comprimido se passar do limite) ou prints em sequência.
+- `cadencia.py` mede o quadro inteiro: fundo animado (chuva, partículas, câmera mexendo) esconde holds do
+  personagem — recorte o personagem (`crop`) e rode de novo no trecho.
+
+## Exemplo de leitura (referência "dark animator", espadas)
+24 fps no arquivo, mas 12 desenhos/s em média: hold de 1,6 s → 2–3 s em threes → **explosão em ones** no ataque
+(5–8 s), com holds curtos de 0,3–0,5 s entre golpes. Tradução: poses seguradas com respiração mínima, antecipação
+de 4–6 quadros, golpe em ones com smear/rastro, hold de 6–12 quadros no fim de cada golpe.

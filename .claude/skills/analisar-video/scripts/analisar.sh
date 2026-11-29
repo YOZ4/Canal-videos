@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Extrai tudo o que é preciso para analisar um vídeo (referência ou nosso).
 # Uso: bash .claude/skills/analisar-video/scripts/analisar.sh <video.mp4> <pasta_saida> [fps_folha]
-# Saída: info.txt (duração, resolução, fps, cortes, volume, silêncios),
+# Saída: info.txt (duração, resolução, fps, cortes, volume, silêncios) — a cadência real vem de cadencia.py,
 #        folha_XX.png (quadros com o tempo), cortes.png (1 quadro por corte), quadro_*.png (inteiros)
 set -euo pipefail
 V="$1"; O="$2"; FPS="${3:-}"
