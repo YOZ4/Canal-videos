@@ -10,10 +10,11 @@ import { OndaChoque } from "../../estilo2d/EfeitosLuta";
 import { CURVA, k, respira, tremor } from "../../estilo2d/anim";
 import { BIA, CONTORNO, DIEGO, LUCAS } from "../../estilo2d/personagens";
 import { Placar, Rotulo2, Selo } from "../../estilo2d/UI";
-import { kk } from "./supinoReal";
+import { kk, mix as mixCam0 } from "./supinoReal";
+const mixCam = (a: Parameters<typeof mixCam0>[0], b: Parameters<typeof mixCam0>[1], t: number) => mixCam0(a, b, Easing.inOut(Easing.cubic)(Math.max(0, Math.min(1, t))));
 import { Palco, ROSTO_DIEGO, Som, vivo } from "../Cacadores/comum";
 import { Academia, Barra2D, COR, CalendarioSemana, Coberta, FundoExplicacao, Lua, Prato, QuartoLucas, Relogio, Travesseiro } from "./cenario";
-import { CAM_GANCHO, GY, SupinoReal, orbita, orbitaEntre } from "./supinoReal";
+import { CAM_GANCHO, CAM_LOOP, GY, SupinoReal, orbita, orbitaEntre } from "./supinoReal";
 import { PE_EM_PE, type Rosto3D } from "../../estilo3d/Lucas3D";
 import { fala } from "../../estilo2d/anim";
 import { S, T, TF } from "./tempo";
@@ -79,7 +80,7 @@ export const C01: React.FC<P> = ({ de }) => {
   const ligado = s >= 0.1;
   const dist = kk(s, 0.1, 4.2, 0.45, 0.92);
   // close lateral (rosto + braço tremendo) → meia órbita até o plano 3/4 do banco
-  const cam = s < 2.2 ? CAM_GANCHO() : orbitaEntre((s - 2.2) / 1.9, [84, 3.0, GY + 1.45, [0, GY + 0.05, -1.64]], [36, 5.6, 4.4, [0, 1.25, -1.0]]);
+  const cam = s < 0.1 ? CAM_LOOP() : s < 0.8 ? mixCam(CAM_LOOP(), CAM_GANCHO(), (s - 0.1) / 0.7) : s < 2.2 ? CAM_GANCHO() : orbitaEntre((s - 2.2) / 1.9, [84, 3.0, GY + 1.45, [0, GY + 0.05, -1.64]], [36, 5.6, 4.4, [0, 1.25, -1.0]]);
   const flash = interpolate(s, [0.1, 0.13, 0.4], [0, 0.5, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <>
@@ -770,7 +771,7 @@ export const C12: React.FC<P> = ({ de }) => {
     // mesmo enquadramento do primeiro quadro do C01 (loop)
     return (
       <>
-        <SupinoReal frame={g * 2} cam={CAM_GANCHO()} dist={0.45} rosto={R3_ESFORCO} noSuporte escura={0.6} />
+        <SupinoReal frame={g * 2} cam={CAM_LOOP()} dist={0.45} rosto={R3_ESFORCO} noSuporte escura={0.6} />
         <Som src="rangido" de={L(75.8, de)} volume={0.5} />
       </>
     );

@@ -29,6 +29,8 @@ export const orbita = (ang: number, raio: number, alt: number, alvo: V3): Cam3D 
 /** câmera do gancho (C01 início = C12 fim): close lateral no braço/barra */
 export const CAM_GANCHO = (barraY = GY + 0.45): Cam3D => orbita(84, 3.0, barraY + 1.0, [0, barraY - 0.4, BARRA_Z - 0.35]);
 export const CAM_PLANO = (): Cam3D => orbita(36, 5.6, 4.4, [0, 1.25, -1.0]);
+/** quadro do loop: barra vazia no suporte, centralizada (primeiro quadro do C01 = último do C12) */
+export const CAM_LOOP = (): Cam3D => orbita(70, 2.7, GY + 1.75, [0, GY + 1.2, BARRA_Z - 0.4]);
 
 const mix = (a: Cam3D, b: Cam3D, t: number): Cam3D => ({
   pos: [0, 1, 2].map((i) => a.pos[i] + (b.pos[i] - a.pos[i]) * t) as V3,
