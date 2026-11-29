@@ -282,8 +282,8 @@ const camera = (f: number, lp: Pose, dp: Pose): Cam => {
   else if (f < RONCO) c = { x: 1100, y: k(f, [[DEPOIS, 1060], [RONCO, 1080]]), zoom: k(f, [[DEPOIS, 0.95], [RONCO, 1.02]]), rot: 0 };
   else if (f < QUEDA + 14) c = { x: lp.x - 20, y: CHAO_Y - 520, zoom: k(f, [[RONCO, 1.45], [QUEDA + 14, 1.6]]), rot: 0 }; // close no ronco do Lucas
   else if (f < RONCO_D) c = { x: 1100, y: 1160, zoom: k(f, [[QUEDA + 14, 1.0], [RONCO_D, 1.04]]), rot: 0 };
-  else if (f < QUEDA_D + 14) c = { x: dp.x + 20, y: CHAO_Y - 520, zoom: k(f, [[RONCO_D, 1.45], [QUEDA_D + 14, 1.6]]), rot: 0 }; // close no ronco do Diego
-  else c = { x: 1100, y: 1180, zoom: k(f, [[QUEDA_D + 14, 1.0], [DURACAO, 1.07]]), rot: 0 };
+  else if (f < QUEDA_D + 14) c = { x: dp.x - 150, y: CHAO_Y - 520, zoom: k(f, [[RONCO_D, 1.45], [QUEDA_D + 14, 1.6]]), rot: 0 }; // close no ronco do Diego
+  else c = { x: 1100, y: 1250, zoom: k(f, [[QUEDA_D + 14, 1.18], [DURACAO, 1.28]]), rot: 0 };
   const s = [sh(CHOQUE1, 12, 24), ...HITS.map((h, i) => sh(h, 6, 10 + i * 4)), sh(POUSO, 8, 10), sh(IMPACTO_FIM, 24, 34), sh(QUEDA, 8, 10), sh(QUEDA_D, 8, 10)];
   return { ...c, x: c.x + s.reduce((a, b) => a + b.x, 0), y: c.y + s.reduce((a, b) => a + b.y, 0) };
 };
@@ -441,7 +441,7 @@ const Mundo: React.FC = () => {
           <CorteArco x={dp.x - 110} y={CHAO_Y - 470} r={320} de={285} ate={140} f={f} inicio={CORTE} fim={CORTE + 10} dur={10} />
           {/* golpe final: dois arcos que se cruzam no contato */}
           <CorteArco x={meio + 80} y={CHAO_Y - 260} r={420} de={200} ate={330} f={f} inicio={CHOQUE2 - 2} fim={CHOQUE2 + 1} dur={4} cor={AURA_DIEGO.cor} />
-          <Onomatopeia texto="VUSH!" x={lp.x + 40} y={posCabeca(lp)[1] - 260} f={f} de={MORTAL + 2} dur={18} cor="#ffffff" giro={8} tamanho={110} />
+          <Onomatopeia texto="VUSH!" x={Math.max(c.x - 300 / c.zoom, Math.min(c.x + 300 / c.zoom, lp.x + 40))} y={posCabeca(lp)[1] - 260} f={f} de={MORTAL + 2} dur={18} cor="#ffffff" giro={8} tamanho={110} />
           <Poeira x={lp.x} y={CHAO_Y} f={f} de={POUSO} dur={18} />
           {/* final */}
           <Faiscas x={meio} y={CHAO_Y - 400} f={f} de={IMPACTO_FIM} dur={20} n={26} alcance={760} cor="#9fe2ff" />
