@@ -29,7 +29,7 @@ const DEBOCHE: Rosto = { ...ROSTO_DIEGO, olhos: 0.5, canto: 1, sorriso: 0.5, sob
 const RINDO: Rosto = { ...ROSTO_DIEGO, olhos: 0.1, canto: 0, sorriso: 1, boca: 0.9 };
 const FOCO_D: Rosto = { ...ROSTO_DIEGO, olhos: 0.55, sobrancelha: 20, canto: 0.3, sorriso: 0 };
 const CANSADO: Rosto = { ...ROSTO_DIEGO, olhos: 0.4, sobrancelha: -14, sobrancelhaY: 6, sorriso: -0.4, canto: 0, olheiras: 1 };
-const BOCEJO: Rosto = { ...CANSADO, olhos: 0.08, boca: 1, sorriso: 0 };
+const BOCEJO: Rosto = { ...CANSADO, olhos: 0.08, boca: 1, sorriso: -0.4, sobrancelha: -20, canto: 0 };
 const DETERMINADO: Rosto = { ...ROSTO_BASE, sobrancelha: 16, sorriso: 0.35, canto: 0.5, olhos: 0.9 };
 
 const R3 = (desenho: Rosto): Rosto3D => ({ olhos: 1, sobrancelha: 0, boca: 0, desenho });
@@ -127,12 +127,11 @@ const plano = (f: number): Plano => {
   if (s < 4.26) {
     const desespero = s > 3.3;
     if (s > 3.66) {
-      const mx: V3 = [0.56, GY + 0.75, BARRA_Z];
       return {
-        cam: mao(dolly(s, 3.66, 4.26, { pos: [1.7, GY + 1.35, BARRA_Z + 1.0], alvo: mx, fov: 40 }, { pos: [1.45, GY + 1.2, BARRA_Z + 0.85], alvo: mx, fov: 38 }), f, 2.2),
+        cam: mao(dolly(s, 3.66, 4.26, { pos: [1.0, GY + 2.6, BARRA_Z + 0.2], alvo: [0.25, GY + 0.45, BARRA_Z - 0.5], fov: 42 }, { pos: [0.95, GY + 2.3, BARRA_Z + 0.1], alvo: [0.25, GY + 0.45, BARRA_Z - 0.5], fov: 40 }), f, 1.5),
         blur: 9,
-        dist: 0.75 + Math.sin(f * 2.3) * 0.035,
-        treme: 0.04,
+        dist: 0.75 + Math.sin(f * 2.9) * 0.06,
+        treme: 0.06,
         d: LUCAS,
         rosto: R3(vivo(DESESPERO, f2, "bB")),
       };
@@ -184,14 +183,10 @@ const plano = (f: number): Plano => {
   if (s < 12.0) {
     const t = (s - 9.7) * FPS_B;
     const rep = (Math.sin(t * 0.32) + 1) / 2; // repetições rápidas
-    const a = kk(s, 9.7, 12.0, 52, 24);
-    const r = 3.8;
-    const alvo: V3 = [0, 1.5, -1.75];
-    const ang = (a * Math.PI) / 180;
     return {
-      cam: mao({ pos: [Math.sin(ang) * r, 3.6, alvo[2] + Math.cos(ang) * r], alvo, fov: 42 }, f),
+      cam: mao(dolly(s, 9.7, 12.0, { pos: [1.1, GY + 3.4, -3.6], alvo: [0, GY + 0.35, -1.6] }, { pos: [1.0, GY + 3.0, -3.3], alvo: [0, GY + 0.35, -1.75] }), f),
       blur: 3,
-      dist: 0.4 + rep * 0.5,
+      dist: 0.3 + rep * 0.6,
       treme: 0,
       d: DIEGO,
       musculo: 0.35,
@@ -201,7 +196,7 @@ const plano = (f: number): Plano => {
   // F · 12.0–14.0 "…e dorme cinco horas por noite." — close cansado + relógio (infográfico)
   if (s < 14.0) {
     const boceja = s > 12.9 && s < 13.7;
-    const abreDepois = kk(s, 13.7, 13.85, 0.1, 1);
+    const abreDepois = kk(s, 13.7, 13.97, 0.1, 1);
     const extra: Extra3D = { d: DIEGO, pos: DIEGO_POS, rotY: -Math.PI / 2 + 0.5, pose: EM_PE(boceja ? -0.3 : 0.12, Math.sin(f * 0.08)), rosto: R3(boceja ? BOCEJO : s >= 13.7 ? { ...CANSADO, olhos: CANSADO.olhos * abreDepois, boca: (1 - abreDepois) * 0.6 } : vivo(CANSADO, f2, "bF")) };
     return {
       cam: mao(dolly(s, 12.0, 14.0, deFrente(DIEGO_CAB, -Math.PI / 2 + 0.5, 3.6, -0.3, -0.3, 40), deFrente(DIEGO_CAB, -Math.PI / 2 + 0.5, 3.0, -0.2, -0.2, 38)), f, 0.6),
@@ -260,9 +255,9 @@ const Relogio: React.FC<{ t: number }> = ({ t }) => {
   const sp = Math.min(1, t * 1.6);
   const horas = 5 * t;
   const a = (horas / 12) * Math.PI * 2;
-  const cx = 190;
-  const cy = 760;
-  const R = 100;
+  const cx = 170;
+  const cy = 250;
+  const R = 95;
   const arco = `M ${cx} ${cy - R} A ${R} ${R} 0 0 1 ${cx + Math.sin(a) * R} ${cy - Math.cos(a) * R}`;
   return (
     <svg width={1080} height={1920} style={{ position: "absolute" }}>

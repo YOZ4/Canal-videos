@@ -131,7 +131,14 @@ const desenha = (g: CanvasRenderingContext2D, r: Rosto, d: Design) => {
   const abreB = Math.max(0, r.boca ?? 0);
   g.strokeStyle = CONTORNO;
   g.lineWidth = 9;
-  if (abreB > 0.08) {
+  if (abreB > 0.6 && (r.sorriso ?? 0) < -0.2) {
+    // boca em "O" (bocejo/espanto)
+    g.beginPath();
+    g.ellipse(mx, my + 10, 30 + abreB * 6, 28 + abreB * 30, 0, 0, Math.PI * 2);
+    g.fillStyle = "#5b1d2b";
+    g.fill();
+    g.stroke();
+  } else if (abreB > 0.08) {
     const hB = 10 + abreB * 46;
     g.beginPath();
     g.moveTo(mx - larg, my - (r.sorriso ?? 0) * 6);
