@@ -109,9 +109,28 @@ Rode `cadencia.py` nos dois e compare desenhos/s, holds e explosões.
   - **revisão** (conferir depois de aplicar) → esta skill (`analisar-video`) nas revisões 1 e 2;
   - **som** (trilha, efeitos, volume) → `video-do-canal` (seção de som).
   (Se forem criados agentes em `.claude/agents/`, use estes mesmos papéis: roteirista, animador, revisor, som.)
-- **Plano**: o que aplicar, estimativa de tempo, e pergunte só o que for decisão dele (ex.: mudar aparência dos personagens).
+- **Plano** (depois da seção 6, se houver roteiro): o que aplicar, estimativa de tempo, e pergunte só o que for decisão dele (ex.: mudar aparência dos personagens).
 - Regras: nunca copiar personagens, marcas ou @ de outros canais; avisar se o vídeo usa obra protegida.
 - Se o vídeo for referência nova importante, registre o aprendizado em `.claude/skills/video-do-canal/referencias/estilo.md`.
+
+## 6. Análise de Roteiro e Narrativa (quando houver roteiro ou contexto da história)
+Quando o vídeo vier com roteiro, sinopse ou contexto da história, avalie também a parte narrativa **antes de fechar
+o plano técnico** (seção 5):
+
+- **Função de cada trecho na história**: gancho inicial, setup/explicação, virada de humor ou tensão,
+  clímax/transformação e fechamento. Monte uma linha do tempo (s → função) usando as pausas/cortes do `info.txt`.
+- **Alinhamento com o estilo das nossas histórias**: premissa *"E se..."* / crossovers; dinâmica Lucas × Diego
+  (contraste de reações, provocações); alternância humor/zoeira ↔ momentos sérios/épicos; curiosidade/lógica por
+  trás da situação; ritmo de vídeo curto.
+- **Ritmo narrativo × ritmo visual**: cortes, pausas, expressões e movimentos acompanham a intenção da fala, da piada
+  ou do impacto? Marque trechos **corridos** (ação antes da fala, piada sem pausa) ou **travados** (plano parado
+  demais, personagem sem reação). Compare a cadência (`cadencia.py`) com as pausas da narração.
+- **O que priorizar na animação**: quais cenas pedem mais expressão facial, mais peso/impacto (hold, hit-stop,
+  squash) ou câmera mais dinâmica para sustentar a história.
+
+Na resposta, traga um **mini-bloco Narrativa** (só quando houver roteiro/contexto): linha do tempo das funções,
+o que está alinhado/desalinhado com o estilo do canal, e as cenas prioritárias — cada item com **quem age**
+(roteiro → `roteiro-de-deus`; animação/cena → `video-do-canal`).
 
 ## Limites a dizer quando perguntarem
 - Sem transcrição automática aqui (rede bloqueia Whisper): fala só pelo roteiro/pausas.
