@@ -88,6 +88,9 @@ pendente) e faça commit + push junto com o trabalho.
     **Vista 3/4 refeita** (ele achou errada): rosto gira como uma bola (olhos, nariz, boca, sobrancelhas e orelha
     juntos; a orelha antes ficava "descolada" fora da cabeça), nariz ganha lateral, ombro/braço de longe vai para
     trás do tronco, quadril e pés acompanham. Afeta todos os vídeos que usam `vira` (para melhor). Os valores de cada expressão estão na lista `EXPR` do arquivo — reaproveitar nos episódios.
+15. **Jogo ZERYN (2026-12-14)** — projeto à parte, em outro repositório privado: **YOZ4/zeryn** (não fica aqui).
+    RPG de ação mobile em pixel art (Vite + TypeScript + Canvas, Capacitor para Android/Play Store), personagem YOZEN,
+    habilidade Deus do Trovão, goblins e orcs. Memória e decisões do jogo ficam em `MEMORIA.md` daquele repositório.
 
 ## Pendências / ideias que ele ainda pode pedir
 - Testar a esteira de 4 agentes no próximo episódio e ajustar os arquivos dos agentes com o que ele achar.
