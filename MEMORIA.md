@@ -93,6 +93,7 @@ pendente) e faça commit + push junto com o trabalho.
     habilidade Deus do Trovão, goblins e orcs. Memória e decisões do jogo ficam em `MEMORIA.md` daquele repositório.
     v0.2 (mesmo dia): Chloe jogável, menu, energia, baús/itens/joias, Fogo e Terra, músicas — detalhes no repo do jogo.
     v0.3 (mesmo dia): arte no carregamento, menu em 2 páginas, 4 espaços de baú, diário, baús e poderes no mapa.
+    v0.4 (mesmo dia): lobby em 3 páginas com maquete da Vila Selvagem, nível dos heróis por peças, cartas de talento, novos goblins.
 
 ## Pendências / ideias que ele ainda pode pedir
 - Testar a esteira de 4 agentes no próximo episódio e ajustar os arquivos dos agentes com o que ele achar.
