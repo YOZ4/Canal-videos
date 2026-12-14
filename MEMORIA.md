@@ -94,6 +94,7 @@ pendente) e faça commit + push junto com o trabalho.
     v0.2 (mesmo dia): Chloe jogável, menu, energia, baús/itens/joias, Fogo e Terra, músicas — detalhes no repo do jogo.
     v0.3 (mesmo dia): arte no carregamento, menu em 2 páginas, 4 espaços de baú, diário, baús e poderes no mapa.
     v0.4 (mesmo dia): lobby em 3 páginas com maquete da Vila Selvagem, nível dos heróis por peças, cartas de talento, novos goblins.
+    v0.5 (mesmo dia): página HERÓIS com a arte dele, trajes de Natal por missões, passe de batalha, Infinito sem limite de nível, menos ouro, Chloe sem ricochete, mais colorido (commit 64cd2e4).
 
 ## Pendências / ideias que ele ainda pode pedir
 - Testar a esteira de 4 agentes no próximo episódio e ajustar os arquivos dos agentes com o que ele achar.
