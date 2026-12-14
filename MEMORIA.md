@@ -91,6 +91,7 @@ pendente) e faça commit + push junto com o trabalho.
 15. **Jogo ZERYN (2026-12-14)** — projeto à parte, em outro repositório privado: **YOZ4/zeryn** (não fica aqui).
     RPG de ação mobile em pixel art (Vite + TypeScript + Canvas, Capacitor para Android/Play Store), personagem YOZEN,
     habilidade Deus do Trovão, goblins e orcs. Memória e decisões do jogo ficam em `MEMORIA.md` daquele repositório.
+    v0.2 (mesmo dia): Chloe jogável, menu, energia, baús/itens/joias, Fogo e Terra, músicas — detalhes no repo do jogo.
 
 ## Pendências / ideias que ele ainda pode pedir
 - Testar a esteira de 4 agentes no próximo episódio e ajustar os arquivos dos agentes com o que ele achar.
