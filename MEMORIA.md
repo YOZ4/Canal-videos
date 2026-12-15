@@ -97,6 +97,7 @@ pendente) e faça commit + push junto com o trabalho.
     v0.5 (mesmo dia): página HERÓIS com a arte dele, trajes de Natal por missões, passe de batalha, Infinito sem limite de nível, menos ouro, Chloe sem ricochete, mais colorido (commit 64cd2e4).
     v0.6 (mesmo dia): tela HERÓIS no layout do vídeo de referência, fusões épicas, máx. 4 habilidades, level up sem status básico, partidas mais curtas, perfil com nome/foto/ID/amigos, checklist LANCAMENTO.md (commit 869b832).
     v0.7 (mesmo dia): Mundo 2 Cemitério (mortos-vivos, bruxo, necromante, Rei Esqueleto), heróis Travis (foice/execução) e Scott (facão+revólver de prata), animação da 1ª fusão, tela de carregamento nova, loja de joias (stub), cartas só no Mundo 2, tutoriais (commit 8dcebb8).
+    v0.8 (2026-12-15): rostos novos da Chloe/YOZEN, corpos dos heróis em partida com sprites LPC (crédito obrigatório, CREDITOS.md + tela CRÉDITOS; itch.io é bloqueado aqui), fantasma no Cemitério, músicas do cemitério/chefe, aba CÓDIGOS com PICO = 10.000 joias (commit 872eb13).
 
 ## Pendências / ideias que ele ainda pode pedir
 - Testar a esteira de 4 agentes no próximo episódio e ajustar os arquivos dos agentes com o que ele achar.
