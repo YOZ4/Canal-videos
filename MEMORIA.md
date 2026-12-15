@@ -103,6 +103,7 @@ pendente) e faça commit + push junto com o trabalho.
     v0.11 (mesmo dia): documento colado de novo → habilidades Belzebu/Escuridão/Vento, 15 fusões com nome, imbuir arma Nv3, cartas de level up por categoria, cofre Obsidian em docs/obsidian (commit 41dfda8 no zeryn).
 - ZERYN v0.12 (2026-12-15, repo YOZ4/zeryn commit 9fc981a): Scott com revólver visível e corrida corrigida; ícones/efeitos novos das habilidades (folhas dele, recorte provisório); chefes Grukhar e Vorth jogáveis (20 vitórias por mundo ou código DAVI, 2 usos); andar frente/costas; morte animada dos monstros; lâmina imbuída colorida.
 - ZERYN v0.12.1 (commit 34589f9): chefes sem quadrado escuro no lobby, fotos novas dos chefes, baús abrem sozinhos; mandei ideias (passivas/especiais/trajes dos chefes, mecânicas, layout, fases) e espero ele escolher.
+- ZERYN plano v0.13 decidido (docs/obsidian/ZERYN/00-Visao/Plano v0.13.md no repo zeryn): sem ultimate; Pisão (Grukhar), Exército dos Mortos (Vorth); eventos/hordas/mini-chefe/itens no chão/evolução de arma/fases com objetivo/coleção/lobby novo/mapa de fases; M1 só orcs, M2 só esqueletos. ESPERAR o vídeo dele e analisar antes de implementar.
 
 ## Pendências / ideias que ele ainda pode pedir
 - Testar a esteira de 4 agentes no próximo episódio e ajustar os arquivos dos agentes com o que ele achar.
