@@ -132,3 +132,4 @@ pendente) e faça commit + push junto com o trabalho.
 - No estilo JJK, o desenho anda de 2 em 2 (`dois(f)`), mas câmera, aura e partículas andam a cada quadro.
 - Lado do braço no Boneco2D de frente: `bracoD` fica do lado direito da tela; ombro 90° = braço na horizontal.
 - Revisão rápida: folha de quadros `ffmpeg -vf "fps=0.5,scale=180:-1,tile=8x6"` + `scripts/tira.sh` nos momentos-chave.
+- 2026-12-15: (outro repo) ZERYN v0.13 entregue (fases com estrelas, ondas/horda/mini-chefe/sacerdotisa, Caça, x1,5/x2, orcs/esqueletos com trajes, animações de moscas/trevas/vento); nada mudou neste projeto.
