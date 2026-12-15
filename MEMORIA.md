@@ -99,6 +99,7 @@ pendente) e faça commit + push junto com o trabalho.
     v0.7 (mesmo dia): Mundo 2 Cemitério (mortos-vivos, bruxo, necromante, Rei Esqueleto), heróis Travis (foice/execução) e Scott (facão+revólver de prata), animação da 1ª fusão, tela de carregamento nova, loja de joias (stub), cartas só no Mundo 2, tutoriais (commit 8dcebb8).
     v0.8 (2026-12-15): rostos novos da Chloe/YOZEN, corpos dos heróis em partida com sprites LPC (crédito obrigatório, CREDITOS.md + tela CRÉDITOS; itch.io é bloqueado aqui), fantasma no Cemitério, músicas do cemitério/chefe, aba CÓDIGOS com PICO = 10.000 joias (commit 872eb13).
     v0.9 (mesmo dia): bonecos em partida = folhas chibi do usuário (arma na mão, Natal com gorro), miniatura de traje com rosto+gorro, LPC removido (commit 7e9124e). Ele vai mandar mais folhas.
+    v0.10 (mesmo dia): "HUD" = foto grande da Chloe/YOZEN na tela HERÓIS → recorte das folhas (+ Natal); todos os monstros com arte das folhas orc/Vorth, do tamanho dos heróis; revólver do Scott visível (commit d223ba1).
 
 ## Pendências / ideias que ele ainda pode pedir
 - Testar a esteira de 4 agentes no próximo episódio e ajustar os arquivos dos agentes com o que ele achar.
