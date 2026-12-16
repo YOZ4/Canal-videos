@@ -134,3 +134,4 @@ pendente) e faça commit + push junto com o trabalho.
 - Revisão rápida: folha de quadros `ffmpeg -vf "fps=0.5,scale=180:-1,tile=8x6"` + `scripts/tira.sh` nos momentos-chave.
 - 2026-12-15: (outro repo) ZERYN v0.13 entregue (fases com estrelas, ondas/horda/mini-chefe/sacerdotisa, Caça, x1,5/x2, orcs/esqueletos com trajes, animações de moscas/trevas/vento); nada mudou neste projeto.
 - 2026-12-15: (outro repo) ZERYN v0.14 entregue (normal mais difícil, fases 5–7 min/chefe 10 min, 2 fusões, reviver, elites, dicas, energia 50, nuvem Firebase e compras Google Play); nada mudou neste projeto.
+- 2026-12-16: (outro repo) ZERYN v0.15 entregue (agente de QA + robô explorador, heróis do mesmo tamanho, Scott só facão, golpe imbuído por elemento, ilha nova sem bonecos); nada mudou neste projeto.
