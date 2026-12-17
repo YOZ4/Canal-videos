@@ -139,3 +139,4 @@ pendente) e faça commit + push junto com o trabalho.
 - 2026-12-16: (outro repo) ZERYN v0.17 entregue (agente de recorte de arte + ferramenta que tira fundo, 3 fusões que faltavam com arte, raio/fogo/terra animados quadro a quadro; armas não vão mudar); nada mudou neste projeto.
 - 2026-12-17: (outro repo) ZERYN v0.18 entregue (página BATALHA do lobby refeita pelo mockup); nada mudou neste projeto.
 - 2026-12-17: (outro repo) ZERYN v0.19 entregue (moinho girando, janelas à noite, tela HERÓIS refeita pelo mockup); nada mudou neste projeto.
+- 2026-12-17: (outro repo) ZERYN v0.20 entregue (página TALENTOS refeita pelo mockup: cartas 3x4 com moldura dourada, total de estrelas, SORTEAR); nada mudou neste projeto.
