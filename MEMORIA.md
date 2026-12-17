@@ -144,3 +144,4 @@ pendente) e faça commit + push junto com o trabalho.
 - 2026-12-17: (outro repo) ZERYN v0.22 entregue (escolha de cartas redesenhada); nada mudou neste projeto.
 - 2026-12-17: (outro repo) ZERYN v0.23 entregue (sacerdotisa nova + tela de bênçãos + Enxame Elétrico em tornado); nada mudou neste projeto.
 - 2026-12-17: (outro repo) ZERYN v0.24 entregue (tela da supercarga + 15 fusões com movimento de verdade); nada mudou neste projeto.
+- 2026-12-17: (outro repo) ZERYN v0.25 entregue (tela de evolução de arma); nada mudou neste projeto.
