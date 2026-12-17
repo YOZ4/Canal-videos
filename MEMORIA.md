@@ -146,3 +146,4 @@ pendente) e faça commit + push junto com o trabalho.
 - 2026-12-17: (outro repo) ZERYN v0.24 entregue (tela da supercarga + 15 fusões com movimento de verdade); nada mudou neste projeto.
 - 2026-12-17: (outro repo) ZERYN v0.25 entregue (tela de evolução de arma); nada mudou neste projeto.
 - 2026-12-17: (outro repo) ZERYN v0.26 entregue (tela de imbuir arma + roupa do Scott consertada); nada mudou neste projeto.
+- 2026-12-17: (outro repo) ZERYN v0.27 entregue (coleção de 4 baús + tela de saque + baús de estrelas); nada mudou neste projeto.
