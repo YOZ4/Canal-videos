@@ -159,3 +159,4 @@ pendente) e faça commit + push junto com o trabalho.
 - 2026-12-18: (outro repo) ZERYN v0.35.1 (prompt dos diretores Gemini/ChatGPT reescrito completo para a v0.35 + catálogo de 30 pranchas e 6 vídeos); nada mudou neste projeto.
 - 2026-12-18: (outro repo) ZERYN v0.36 (level up em 4 faixas, mods do ataque básico, pausa/HUD novos, baús e sons novos); nada mudou neste projeto.
 - 2026-12-18: (outro repo) ZERYN v0.37 (Vorth seleção nova, partida menos poluída, equipamento com pergaminhos, loja nova com baús/chaves/ofertas, ícones novos); nada mudou neste projeto.
+- 2026-12-18: (outro repo) ZERYN v0.38 (perfil, passe e mapa de fases no visual novo; brilho por raridade e momento lendário no baú x10); nada mudou neste projeto.
