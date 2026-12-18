@@ -154,3 +154,4 @@ pendente) e faça commit + push junto com o trabalho.
 - 2026-12-18: (outro repo) ZERYN v0.32 entregue (ataque profissional do Vorth herói: 8 quadros, fases, arco roxo no impacto); nada mudou neste projeto.
 - 2026-12-18: (outro repo) ZERYN v0.33 entregue (Vorth com andar novo e golpe para cima/baixo; Yozen com arte nova: parado, correndo, ataque com katana e arcos violeta); nada mudou neste projeto.
 - 2026-12-18: (outro repo) ZERYN v0.33.1 (prompt dos diretores Gemini/ChatGPT e catálogo de imagens atualizados; arma sem xadrez na tela de evolução); nada mudou neste projeto.
+- 2026-12-18: (outro repo) ZERYN v0.34 (Yozen ataca para baixo/cima com folha nova, arco do corte em camada seguindo a katana, corte amarelo menor/transparente); nada mudou neste projeto.
