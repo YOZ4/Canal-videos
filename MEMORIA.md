@@ -156,3 +156,4 @@ pendente) e faça commit + push junto com o trabalho.
 - 2026-12-18: (outro repo) ZERYN v0.33.1 (prompt dos diretores Gemini/ChatGPT e catálogo de imagens atualizados; arma sem xadrez na tela de evolução); nada mudou neste projeto.
 - 2026-12-18: (outro repo) ZERYN v0.34 (Yozen ataca para baixo/cima com folha nova, arco do corte em camada seguindo a katana, corte amarelo menor/transparente); nada mudou neste projeto.
 - 2026-12-18: (outro repo) ZERYN v0.35 (Scott redesenhado com corrida e facão em 8 direções, Yozen com 4 diagonais, artes de seleção/vitória/derrota); nada mudou neste projeto.
+- 2026-12-18: (outro repo) ZERYN v0.35.1 (prompt dos diretores Gemini/ChatGPT reescrito completo para a v0.35 + catálogo de 30 pranchas e 6 vídeos); nada mudou neste projeto.
