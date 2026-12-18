@@ -148,3 +148,4 @@ pendente) e faça commit + push junto com o trabalho.
 - 2026-12-17: (outro repo) ZERYN v0.26 entregue (tela de imbuir arma + roupa do Scott consertada); nada mudou neste projeto.
 - 2026-12-17: (outro repo) ZERYN v0.27 entregue (coleção de 4 baús + tela de saque + baús de estrelas); nada mudou neste projeto.
 - 2026-12-17: (outro repo) ZERYN v0.28 entregue (8 itens coletáveis com arte nova); nada mudou neste projeto.
+- 2026-12-18: (outro repo) ZERYN v0.29 entregue (feedback visual de coleta: rastro do ímã, absorção por item, plaquinha, HUD acendendo); nada mudou neste projeto.
