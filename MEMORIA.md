@@ -151,3 +151,4 @@ pendente) e faça commit + push junto com o trabalho.
 - 2026-12-18: (outro repo) ZERYN v0.29 entregue (feedback visual de coleta: rastro do ímã, absorção por item, plaquinha, HUD acendendo); nada mudou neste projeto.
 - 2026-12-18: (outro repo) ZERYN v0.30 entregue (efeitos de combate novos quadro a quadro: corte, impacto, crítico, estados, morte, elites); nada mudou neste projeto.
 - 2026-12-18: (outro repo) ZERYN v0.31 entregue (herói escolhido com traje e arma imbuída na vitória, derrota, imbuir e evolução de arma); nada mudou neste projeto.
+- 2026-12-18: (outro repo) ZERYN v0.32 entregue (ataque profissional do Vorth herói: 8 quadros, fases, arco roxo no impacto); nada mudou neste projeto.
